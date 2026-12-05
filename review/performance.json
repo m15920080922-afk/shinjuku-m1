@@ -1,0 +1,18 @@
+{
+  "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4060 Laptop GPU (0x000028E0) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+  "viewport": [
+    1440,
+    900
+  ],
+  "deviceScaleFactor": 1,
+  "baseline": {
+    "fps": 58.26593616836246,
+    "p95FrameMs": 16.700000000000728,
+    "sampleMs": 2308.3000000005586
+  },
+  "active": {
+    "fps": 59.57700327673519,
+    "p95FrameMs": 16.700000000000728,
+    "sampleMs": 4708.5000000001855
+  }
+}

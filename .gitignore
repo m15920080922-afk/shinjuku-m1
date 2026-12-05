@@ -1,0 +1,16 @@
+node_modules/
+dist/
+/raw_assets/
+/release/
+/releases/
+/dist_ppt/
+/ppt_assets/
+/backups/
+/trailer/
+/review/**/*.png
+*.wav
+*.flac
+*.blend
+*.blend1
+__pycache__/
+*.pyc

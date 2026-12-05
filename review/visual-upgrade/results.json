@@ -1,0 +1,54 @@
+{
+  "draco": {
+    "vertices": 3,
+    "bytes": 70
+  },
+  "art": {
+    "actors": [
+      {
+        "toon": 69,
+        "ink": 69
+      },
+      {
+        "toon": 93,
+        "ink": 93
+      }
+    ],
+    "sharedSkeleton": true,
+    "external": true,
+    "height": 14,
+    "mouth": [
+      1704710,
+      5572109,
+      0.45
+    ]
+  },
+  "phaseOneFloor": 2080,
+  "banners": {
+    "inversionFrames": 2,
+    "maintenance": 550
+  },
+  "reaction": {
+    "wall": 1.5095999999996275,
+    "sim": 0.21666666666666662
+  },
+  "finale": {
+    "chant": 6.000000000000016,
+    "win": true,
+    "bloodShots": 2,
+    "hitDidNotReset": true
+  },
+  "practice": {
+    "chant": 5.999999999999982,
+    "win": true,
+    "noAI": true
+  },
+  "dist": {
+    "mount": "/releases/shinjuku/toon/",
+    "requests": 11,
+    "externalRequests": 0,
+    "wasm": true
+  },
+  "browserErrors": [],
+  "externalRequests": []
+}

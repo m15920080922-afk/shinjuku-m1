@@ -1,0 +1,148 @@
+#game, #arena, #touch-controls, #touch-controls * {
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+
+html, body, #game { position: fixed; inset: 0; width: 100%; height: 100%; margin: 0; padding: 0; overflow: hidden; }
+html, body { overscroll-behavior: none; }
+#viewport-clip { position: absolute; inset: 0; overflow: hidden; contain: layout paint; }
+#boot-progress-wrap { opacity: 1; transition: opacity .18s ease-out; }
+#boot-progress-wrap[data-finished=true] { opacity: 0; }
+#start:disabled, #title-skills:disabled, #title-controls:disabled, #cover select:disabled { opacity: .65; cursor: wait; }
+.touch-cue { display: none; }
+
+body[data-touch=true] {
+  --touch-left: max(12px, calc(env(safe-area-inset-left, 0px) + 8px));
+  --touch-right: max(12px, calc(env(safe-area-inset-right, 0px) + 8px));
+  --touch-bottom: max(10px, calc(env(safe-area-inset-bottom, 0px) + 6px));
+  --touch-size: clamp(42px, 8.6dvh, 55px);
+  --touch-gap: 6px;
+  --touch-stick-size: clamp(82px, 23dvh, 114px);
+  --touch-skills-width: calc(5.6 * var(--touch-size) + 4 * var(--touch-gap));
+}
+
+body[data-touch=true] :is(.controls, .desktop-cue, #title-controls, #pause-controls, .debug, #practice-hint, #debug-badge, #start-auto-battle) { display: none !important; }
+body[data-touch="true"] :is(#start-sukuna, #play-sukuna-mode, #sukuna-unlock-banner) { display: none !important; }
+body[data-touch=true] .skill-basics,
+body[data-touch=true] #skill-guide kbd { display: none; }
+body[data-touch=true] .skill-list li { grid-template-columns: 4.4em minmax(0, 1fr); }
+body[data-touch=true] .touch-cue { display: inline; }
+
+#touch-controls { position: absolute; inset: 0; z-index: 4; pointer-events: none; }
+#touch-controls :is(button, #touch-stick) { pointer-events: auto; }
+#touch-pause, #touch-stick, #touch-skills { position: absolute; }
+#touch-pause, #touch-skills button {
+  padding: 0;
+  background: #0a0a0c;
+  color: #f2efe9;
+  border: 2px solid #f2efe9;
+  font: 700 12px/1.1 var(--serif);
+  -webkit-tap-highlight-color: transparent;
+}
+#touch-pause { top: max(9px, env(safe-area-inset-top, 0px)); right: var(--touch-right); min-width: 46px; min-height: 34px; }
+#touch-stick {
+  bottom: var(--touch-bottom);
+  left: var(--touch-left);
+  width: var(--touch-stick-size);
+  aspect-ratio: 1;
+  border: 2px solid #f2efe9;
+  background: #0a0a0caa;
+}
+#touch-stick i {
+  position: absolute;
+  width: 34%;
+  aspect-ratio: 1;
+  inset: 50% auto auto 50%;
+  transform: translate(calc(-50% + var(--stick-x, 0px)), calc(-50% + var(--stick-y, 0px)));
+  background: #f2efe9;
+  pointer-events: none;
+}
+#touch-skills { right: var(--touch-right); bottom: var(--touch-bottom); display: grid; gap: var(--touch-gap); }
+.touch-primary, .touch-secondary { display: flex; justify-content: flex-end; align-items: end; gap: var(--touch-gap); }
+#touch-skills button { display: grid; place-content: center; gap: 2px; width: var(--touch-size); height: var(--touch-size); }
+#touch-skills .touch-secondary button { width: calc(var(--touch-size) * 1.2); }
+#touch-skills .touch-secondary [data-touch-action=purple] { width: var(--touch-size); color: #ead8ff; }
+#touch-skills .touch-secondary [data-touch-action=rct] { width: var(--touch-size); }
+#touch-skills .touch-secondary [data-touch-action=rct]:not([data-pressed=true]) { background: linear-gradient(to right, #aff3ff var(--progress, 100%), transparent 0) left bottom / 100% 2px no-repeat, #0a0a0c; }
+#touch-skills .touch-secondary [data-touch-action=rct][data-cooling=true]:not([data-pressed=true]) { background: linear-gradient(to right, #9b9da3 var(--progress, 0%), transparent 0) left bottom / 100% 2px no-repeat, #15151a; }
+#touch-skills [data-touch-action=rct][data-active=true] { border-color: #aff3ff; box-shadow: 0 0 0 1px #aff3ff; }
+#touch-skills .touch-secondary [data-touch-action=purple][data-locked=true],
+#touch-skills .touch-secondary [data-touch-action=purple][data-cooling=true] { color: #aaaab3; }
+#touch-skills [data-touch-action=melee] { width: calc(var(--touch-size) * 1.35); height: calc(var(--touch-size) * 1.15); font-size: 15px; }
+#touch-skills output { font: 700 9px/1 var(--mono); white-space: nowrap; }
+#touch-skills output:empty { display: none; }
+#touch-skills button[data-cooling=true], #touch-skills button[data-locked=true] { border-color: #87878d; color: #aaaab3; background: #15151a; }
+#touch-skills button[data-guide=true] { border-color: #ff2e4c; box-shadow: 0 0 0 2px #f2efe9; transform: scale(1.045); }
+#touch-skills button[data-pressed=true], #touch-pause:active { background: #f2efe9; color: #0a0a0c; }
+
+#rotate-guide { position: absolute; inset: 0; z-index: 9; display: grid; place-items: center; color: #f2efe9; background: #0a0a0c; padding: 16px; }
+body[data-portrait=true] .comic-dialog { visibility: hidden; }
+body[data-portrait=true] .comic-dialog::backdrop { background: transparent; }
+#rotate-message { margin: 0; border: 2px solid #f2efe9; padding: 12px 15px; font: 800 19px var(--serif); }
+
+body[data-touch=true] .fighter { width: min(28vw, 270px); }
+body[data-touch=true] .player { left: var(--touch-left); }
+body[data-touch=true] .boss { right: calc(var(--touch-right) + 60px); }
+body[data-touch=true] #hud-bgm { top: 39px; right: -60px; width: 56px; min-height: 34px; padding: 3px; font-size: 10px; }
+body[data-touch=true] #game #narration {
+  left: calc(var(--touch-left) + var(--touch-stick-size) + 10px);
+  right: calc(var(--touch-right) + var(--touch-skills-width) + 10px);
+  bottom: var(--touch-bottom);
+  transform: none;
+  width: auto;
+  max-width: none;
+  padding: 5px 7px;
+  font-size: 12px;
+}
+body[data-touch=true] #game #hud[data-finale-view=true] #narration { left: 14%; right: 14%; }
+body[data-touch=true] #domain-react { top: auto; bottom: calc(var(--touch-bottom) + var(--touch-size) * 2.15 + var(--touch-gap) + 13px); }
+
+@media (orientation: landscape) and (max-height: 450px) {
+  body[data-touch=true] #cover { --edge: max(24px, calc(var(--touch-left) + 9px)); padding-right: max(var(--edge), var(--touch-right)); padding-bottom: var(--touch-bottom); }
+  body[data-touch=true] .cover-header { font-size: 10px; }
+  body[data-touch=true] #game-title { font-size: clamp(33px, 10dvh, 43px); }
+  body[data-touch=true] .cover-content .duel { font-size: 12px; }
+  body[data-touch=true] .cover-actions .square-button { padding: 7px 12px; font-size: 14px; min-width: 98px; }
+  body[data-touch=true] #pause-menu .render-quality { margin-top: 6px; }
+  body[data-touch=true] #difficulty-options button { padding: 4px 8px; }
+  body[data-touch=true] #difficulty-description { margin-top: 4px; font-size: 11px; }
+  body[data-touch=true] .cover-quote { font-size: 11px; padding: 5px 7px; }
+  body[data-touch=true] #standalone-tip { font-size: 10px; }
+  body[data-touch=true] #boot-progress-wrap p { font-size: 10px; }
+  body[data-touch=true] .fighter { top: max(9px, env(safe-area-inset-top, 0px)); }
+  body[data-touch=true] .fighter-caption { gap: 3px; flex-wrap: nowrap; margin-bottom: 3px; }
+  body[data-touch=true] .fighter-caption h2 { margin: 0; font-size: clamp(14px, 2.8vw, 20px); }
+  body[data-touch=true] .fighter-caption output { font-size: 9px; }
+  body[data-touch=true] .health { height: 6px; }
+  body[data-touch=true] #boss-meter { height: 8px; }
+  body[data-touch=true] .boss-meter-row { gap: 4px; }
+  body[data-touch=true] .boss-phase-badge { min-width: 26px; height: 14px; padding: 0 3px; border-width: 1.5px; font-size: 9px; box-shadow: 1px 1px 0 #000; }
+  body[data-touch=true] .boss-phases { gap: 3px; }
+  body[data-touch=true] .boss-phases i { width: 8px; height: 8px; border-width: 1px; }
+  body[data-touch=true] .boss-floor-mark::after, body[data-touch=true] .boss-finale-tri { bottom: -5px; border-left-width: 3px; border-right-width: 3px; border-bottom-width: 4px; }
+  body[data-touch=true] .fighter-status { gap: 3px; margin-top: 4px; }
+  body[data-touch=true] :is(#infinity, #flow, #amp, #adaptation, .fighter-badge) { padding: 3px 4px; font-size: 9px; }
+  body[data-touch=true] #adaptation i { width: 7px; height: 6px; }
+  body[data-touch=true] #domain-status { top: 55px; width: min(32vw, 242px); padding: 5px 6px; }
+  body[data-touch=true] #finale-status { top: 55px; width: min(41vw, 322px); padding: 5px 6px; }
+  body[data-touch=true] .domain-status .domain-caption { font-size: 11px; }
+  body[data-touch=true] #domain-react { padding: 6px 9px 10px; gap: 7px; font-size: 13px; }
+  body[data-touch=true] #domain-cutscene > .domain-cutin-overlay { --banner-top: 60px; height: clamp(65px, 23dvh, 100px); }
+  body[data-touch=true] #pause-menu { width: min(335px, calc(100vw - var(--touch-left) - var(--touch-right))); }
+  body[data-touch=true] #pause-menu .dialog-content { padding: 12px 15px; }
+  body[data-touch=true] #pause-menu h2 { font-size: 24px; margin-bottom: 8px; padding-bottom: 6px; }
+  body[data-touch=true] #pause-menu .pause-actions { gap: 6px; }
+  body[data-touch=true] #pause-menu button, body[data-touch=true] #gameover button { padding: 7px 11px; }
+  body[data-touch=true] #skill-guide .dialog-content { padding: 11px 14px; }
+  body[data-touch=true] #skill-guide h2 { font-size: 20px; margin-bottom: 8px; padding-bottom: 6px; }
+  body[data-touch=true] #skill-guide .skill-columns { gap: 8px 12px; margin-bottom: 10px; }
+  body[data-touch=true] #skill-guide .skill-columns section { padding-top: 6px; }
+  body[data-touch=true] #skill-guide .skill-columns h3 { margin-bottom: 5px; font-size: 13px; }
+  body[data-touch=true] #skill-guide .skill-list { gap: 4px; }
+  body[data-touch=true] #skill-guide .skill-list li { padding: 3px 6px; font-size: 11px; }
+  body[data-touch=true] #skill-guide .skill-list strong { font-size: 11px; }
+  body[data-touch=true] #skill-guide .skill-finale { margin-top: 5px; padding: 4px 6px; font-size: 11px; }
+  body[data-touch=true] #close-skill-guide { padding: 6px 12px; font-size: 13px; }
+}

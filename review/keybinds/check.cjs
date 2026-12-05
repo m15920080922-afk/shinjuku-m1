@@ -1,0 +1,122 @@
+const assert = require('node:assert/strict');
+const { open, load, when } = require('../m2/browser.cjs');
+
+const storageKey = 'shinjuku_keybinds_v1';
+const keys = (page, action) => page.locator(`[data-bind-action="${action}"]`);
+const press = (page, key) => page.keyboard.press(key);
+const choose = async (page, action, key) => {
+  await keys(page, action).click();
+  assert.equal(await keys(page, action).textContent(), '请按键...');
+  await press(page, key);
+};
+
+(async () => {
+  const browser = await open();
+  const errors = [];
+  try {
+    const page = browser.pages()[0];
+    const guide = page.locator('#key-guide');
+    const feedback = page.locator('#keybind-feedback');
+    await load(page, errors);
+    await page.locator('#title-controls').click();
+    assert.equal(await guide.locator('[data-bind-action]').count(), 13);
+    await choose(page, 'red', 'Escape');
+    assert.ok(await guide.isVisible());
+    assert.equal(await keys(page, 'red').textContent(), 'E');
+    await choose(page, 'red', 'F9');
+    assert.match(await feedback.textContent(), /系统保留键/);
+    await keys(page, 'red').click({ button: 'right' });
+    assert.equal(await keys(page, 'red').textContent(), '鼠标右键');
+    await keys(page, 'blue').click();
+    await keys(page, 'blue').click({ button: 'right' });
+    assert.equal(await keys(page, 'red').textContent(), 'Q');
+    assert.equal(await keys(page, 'blue').textContent(), '鼠标右键');
+    assert.match(await feedback.textContent(), /互换键位/);
+    await choose(page, 'blue', 'q');
+    await choose(page, 'blue', 'b');
+    await choose(page, 'domain', '8');
+    await choose(page, 'moveForward', 'ArrowUp');
+    await choose(page, 'moveBackward', 'ArrowDown');
+    await choose(page, 'moveLeft', 'ArrowLeft');
+    await choose(page, 'moveRight', 'ArrowRight');
+    await keys(page, 'simpleDomain').click();
+    await keys(page, 'simpleDomain').click({ button: 'middle' });
+    assert.equal(await keys(page, 'simpleDomain').textContent(), '鼠标中键');
+    await keys(page, 'toggleLock').click();
+    await page.locator('#close-key-guide').click();
+    assert.equal(await keys(page, 'toggleLock').textContent(), 'TAB');
+    assert.equal(await guide.isVisible(), false);
+
+    await load(page, errors);
+    assert.equal(await page.locator('#red-chip kbd').textContent(), '右键');
+    assert.equal(await page.locator('#movement-keys').textContent(), '↑↓←→');
+    await press(page, 'Shift+Digit9');
+    await page.locator('#practice').click();
+    await page.waitForFunction(() => session.state === 'COMBAT' && !session.transitioning);
+    await page.evaluate(() => {
+      session.player.position.set(0, 0, 2.5);
+      session.boss.position.set(0, 0, -2.5);
+    });
+    const composingEvent = await page.evaluate(() => {
+      const event = new KeyboardEvent('keydown', { code:'KeyB', key:'Process', isComposing:true, keyCode:229, cancelable:true });
+      document.dispatchEvent(event);
+      document.dispatchEvent(new KeyboardEvent('keyup', {code:'KeyB', key:'Process', isComposing:true}));
+      return event.defaultPrevented;
+    });
+    assert.equal(composingEvent, true);
+    await page.waitForFunction(() => session.player.blue && session.player.machine.action === 'IDLE');
+    const rightClick = () => page.locator('#arena').click({ button:'right', position:{x:650,y:420} });
+    await rightClick();
+    await page.waitForFunction(() => !session.player.blue && session.player.cooldowns.RED > 0);
+    const contextBlocked = await page.locator('#arena').evaluate(canvas => !canvas.dispatchEvent(new MouseEvent('contextmenu', { bubbles:true, cancelable:true, button:2 })));
+    assert.equal(contextBlocked, true);
+
+    await page.keyboard.down('ArrowUp');
+    await page.waitForFunction(() => session.isHeld('moveForward'));
+    await press(page, 'Escape');
+    assert.equal(await page.evaluate(() => session.keys.size), 0);
+    await page.keyboard.up('ArrowUp');
+    await page.locator('#pause-controls').click();
+    await choose(page, 'toggleLock', 'Escape');
+    assert.ok(await guide.isVisible());
+    assert.equal(await page.evaluate(() => session.state), 'PAUSED');
+    await press(page, 'Escape');
+    assert.ok(await page.locator('#pause-menu').isVisible());
+    await page.locator('#resume-fight').click();
+    await page.waitForFunction(() => session.state === 'COMBAT');
+
+    await press(page, 'Shift+Digit9');
+    await page.evaluate(() => session.domain.react());
+    assert.equal(await page.locator('#domain-react kbd').textContent(), '[8]');
+    await press(page, '8');
+    await when(page, 'CLASH');
+    await press(page, 'Shift+Digit9');
+    await press(page, '6');
+    await when(page, 'BURNOUT');
+    assert.match(await page.locator('#narration').textContent(), /长按 中键/);
+    await page.mouse.move(650, 420);
+    await page.mouse.down({ button:'middle' });
+    await page.waitForFunction(() => session.domain.guard);
+    await page.mouse.up({ button:'middle' });
+    await page.waitForFunction(() => !session.domain.guard);
+    await press(page, 'Numpad8');
+    await page.waitForFunction(() => session.finale.wantsSkyBlue);
+    assert.match(await page.locator('#finale-status strong').textContent(), /\[B\]/);
+    await press(page, 'b');
+    await page.waitForFunction(() => session.finale.canDetonate);
+    assert.match(await page.locator('#narration').textContent(), /\[右键\]/);
+    assert.match(await page.locator('#finale-status strong').textContent(), /\[右键\]/);
+    await rightClick();
+    await page.waitForFunction(() => session.state === 'GAMEOVER' && session.finale.victory);
+    await page.locator('#result-title').click();
+    await page.locator('#title-controls').click();
+    await keys(page, 'red').click();
+    await page.locator('#reset-key-guide').click();
+    const saved = await page.evaluate(key => JSON.parse(localStorage.getItem(key)),storageKey);
+    assert.deepEqual(saved, await page.evaluate(async () => (await import('/src/input/KeybindManager.js')).DEFAULT_KEYBINDS));
+    assert.equal(await page.locator('#movement-keys').textContent(), 'WASD');
+    assert.equal(await page.locator('#red-chip kbd').textContent(), 'E');
+    assert.deepEqual(errors, []);
+    console.log('Passed capture, swap, reload, IME-composing keydown, right-click Purple and finale, mouse hold, debug priority, reset.');
+  } finally { await browser.close(); }
+})().catch(error => { console.error(error); process.exitCode = 1; });

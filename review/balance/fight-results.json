@@ -1,0 +1,150 @@
+{
+  "style": "standard",
+  "stages": [
+    {
+      "state": "BEFORE/IDLE",
+      "time": 0.32,
+      "player": 1800,
+      "boss": 2100
+    },
+    {
+      "state": "DOMAIN_REACT_WINDOW/IDLE",
+      "time": 9.9,
+      "player": 1761.5,
+      "boss": 1420.4999999999995
+    },
+    {
+      "state": "OPENING/IDLE",
+      "time": 10,
+      "player": 1761.5,
+      "boss": 1420.4999999999995
+    },
+    {
+      "state": "CLASH/IDLE",
+      "time": 12.3,
+      "player": 1761.5,
+      "boss": 1420.4999999999995
+    },
+    {
+      "state": "REVEAL/IDLE",
+      "time": 21.92,
+      "player": 1800,
+      "boss": 420
+    },
+    {
+      "state": "BURNOUT/IDLE",
+      "time": 22.37,
+      "player": 1800,
+      "boss": 420
+    },
+    {
+      "state": "READY/IDLE",
+      "time": 32.37,
+      "player": 1252.3,
+      "boss": 420
+    },
+    {
+      "state": "OPENING/IDLE",
+      "time": 32.95,
+      "player": 1488.4,
+      "boss": 420
+    },
+    {
+      "state": "CLASH/IDLE",
+      "time": 35.4,
+      "player": 1488.4,
+      "boss": 420
+    },
+    {
+      "state": "ZERO/IDLE",
+      "time": 40.25,
+      "player": 1488.4,
+      "boss": 0
+    },
+    {
+      "state": "BREAK/IDLE",
+      "time": 41.05,
+      "player": 1488.4,
+      "boss": 0
+    },
+    {
+      "state": "SEAL/IDLE",
+      "time": 41.4,
+      "player": 1488.4,
+      "boss": 0
+    },
+    {
+      "state": "SEALED/IDLE",
+      "time": 42.43,
+      "player": 1488.4,
+      "boss": 1900
+    },
+    {
+      "state": "SEALED/CLIMAX_41S",
+      "time": 63.58,
+      "player": 1360.4,
+      "boss": 475
+    },
+    {
+      "state": "SEALED/CHANT",
+      "time": 64.18,
+      "player": 1360.4,
+      "boss": 475
+    },
+    {
+      "state": "SEALED/READY",
+      "time": 71.67,
+      "player": 1360.4,
+      "boss": 475
+    },
+    {
+      "state": "SEALED/DESTRUCTION",
+      "time": 71.68,
+      "player": 1360.4,
+      "boss": 475
+    }
+  ],
+  "minHP": 1195.8694444444523,
+  "rounds": 2,
+  "damageEvents": 19,
+  "dash": 22,
+  "hits": {
+    "14": 6,
+    "34": 13,
+    "39": 4,
+    "41": 2,
+    "42": 13,
+    "53": 2,
+    "60": 12,
+    "68": 1,
+    "95": 3,
+    "225": 1,
+    "230": 1,
+    "475": 1,
+    "11.900000000000091": 10,
+    "22.09999999999991": 3,
+    "11.899999999999977": 9,
+    "27.59999999999968": 1,
+    "80.75": 1,
+    "22.1": 1,
+    "4.149999999999999": 1,
+    "27.299999999999955": 3,
+    "34.450000000000045": 1,
+    "37.64999999999998": 1
+  },
+  "space": [
+    63.64999999999767
+  ],
+  "rctSeconds": 1.733333333333332,
+  "pressureTicks": 35,
+  "phaseTwoSeconds": 21.149999999998798,
+  "cinematicSeconds": 18.93333333333354,
+  "rctCasts": 3,
+  "time": 83.2333333333299,
+  "operationSeconds": 64.29999999999636,
+  "player": 1360.3694444444486,
+  "boss": 0,
+  "turns": 4,
+  "win": true,
+  "practice": false
+}

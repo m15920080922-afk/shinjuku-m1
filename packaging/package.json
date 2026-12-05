@@ -1,0 +1,7 @@
+{
+  "name": "shinjuku-duel",
+  "productName": "人外魔境 · 新宿决战",
+  "version": "1.0.0",
+  "main": "main.cjs",
+  "private": true
+}

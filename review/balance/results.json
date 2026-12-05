@@ -1,0 +1,83 @@
+{
+  "passive": {
+    "before": 1300,
+    "threshold": 1300,
+    "oneSecond": 1320,
+    "healing": true,
+    "afterHit": 1270,
+    "burnout": 1270,
+    "capped": 1800
+  },
+  "flow": {
+    "flashHeal": 216,
+    "remaining": 8,
+    "healAfterHit": 35
+  },
+  "dual": {
+    "bannerTop": 131,
+    "hudBottom": 126,
+    "bannerBottom": 338,
+    "screenHeight": 900,
+    "gojo": 1.0712249999999999,
+    "sukuna": -1,
+    "frame": 1,
+    "label": 1,
+    "name": 1,
+    "position": "55% 26%",
+    "visible": [
+      "gojo",
+      "sukuna"
+    ],
+    "labels": [
+      "領域展開",
+      "伏魔御廚子"
+    ],
+    "loaded": true
+  },
+  "domain": {
+    "shrineDPS": 24,
+    "guard": true,
+    "repairCost": 50,
+    "phaseOneFloor": 1690
+  },
+  "gojo": {
+    "bannerTop": 131,
+    "hudBottom": 126,
+    "bannerBottom": 338,
+    "screenHeight": 900,
+    "gojo": 1.0712249999999999,
+    "sukuna": 1,
+    "frame": 1,
+    "label": 1,
+    "name": 1,
+    "position": "55% 26%",
+    "visible": [
+      "gojo"
+    ],
+    "labels": [
+      "領域展開",
+      "伏魔御廚子"
+    ],
+    "loaded": true
+  },
+  "sukuna": {
+    "bannerTop": 131,
+    "hudBottom": 126,
+    "bannerBottom": 338,
+    "screenHeight": 900,
+    "gojo": 1,
+    "sukuna": -1,
+    "frame": 1,
+    "label": 1,
+    "name": 1,
+    "position": "55% 26%",
+    "visible": [
+      "sukuna"
+    ],
+    "labels": [
+      "領域展開",
+      "伏魔御廚子"
+    ],
+    "loaded": true
+  }
+}

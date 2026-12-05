@@ -1,0 +1,125 @@
+{
+  "stages": [
+    {
+      "state": "BEFORE/IDLE",
+      "time": 0.28,
+      "player": 1800,
+      "boss": 2600
+    },
+    {
+      "state": "DOMAIN_REACT_WINDOW/IDLE",
+      "time": 2.72,
+      "player": 1800,
+      "boss": 2144
+    },
+    {
+      "state": "OPENING/IDLE",
+      "time": 2.75,
+      "player": 1800,
+      "boss": 2144
+    },
+    {
+      "state": "CLASH/IDLE",
+      "time": 5.22,
+      "player": 1800,
+      "boss": 2144
+    },
+    {
+      "state": "REVEAL/IDLE",
+      "time": 14.22,
+      "player": 1800,
+      "boss": 1690
+    },
+    {
+      "state": "BURNOUT/IDLE",
+      "time": 14.67,
+      "player": 1800,
+      "boss": 1690
+    },
+    {
+      "state": "READY/IDLE",
+      "time": 14.97,
+      "player": 1750.6,
+      "boss": 1690
+    },
+    {
+      "state": "OPENING/IDLE",
+      "time": 14.98,
+      "player": 1750.6,
+      "boss": 1690
+    },
+    {
+      "state": "CLASH/IDLE",
+      "time": 17.48,
+      "player": 1750.6,
+      "boss": 1690
+    },
+    {
+      "state": "ZERO/IDLE",
+      "time": 20.62,
+      "player": 1800,
+      "boss": 1690
+    },
+    {
+      "state": "BREAK/IDLE",
+      "time": 21.42,
+      "player": 1800,
+      "boss": 1690
+    },
+    {
+      "state": "SEAL/IDLE",
+      "time": 21.77,
+      "player": 1800,
+      "boss": 1690
+    },
+    {
+      "state": "SEALED/IDLE",
+      "time": 22.8,
+      "player": 1800,
+      "boss": 1690
+    },
+    {
+      "state": "SEALED/CLIMAX_41S",
+      "time": 32.07,
+      "player": 1753.4,
+      "boss": 645
+    },
+    {
+      "state": "SEALED/CHANT",
+      "time": 32.35,
+      "player": 1759.1,
+      "boss": 645
+    },
+    {
+      "state": "SEALED/READY",
+      "time": 39.1,
+      "player": 1800,
+      "boss": 645
+    },
+    {
+      "state": "SEALED/DESTRUCTION",
+      "time": 39.12,
+      "player": 1800,
+      "boss": 645
+    }
+  ],
+  "minHP": 1600.3333333333294,
+  "rounds": 2,
+  "damageEvents": 3,
+  "dash": 9,
+  "hits": {
+    "38": 11,
+    "46": 10,
+    "66": 1,
+    "68": 7,
+    "95": 1,
+    "220": 2,
+    "645": 1
+  },
+  "bloodShots": 2,
+  "time": 43.916666666665456,
+  "player": 1800,
+  "boss": 0,
+  "win": true,
+  "practice": false
+}

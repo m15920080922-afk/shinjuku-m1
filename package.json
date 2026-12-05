@@ -1,0 +1,13 @@
+{
+  "name": "shinjuku-m1",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --configLoader native",
+    "build": "vite build --configLoader native",
+    "preview": "vite preview --configLoader native"
+  },
+  "dependencies": { "three": "0.180.0" },
+  "devDependencies": { "vite": "7.2.2" }
+}

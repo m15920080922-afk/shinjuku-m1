@@ -1,0 +1,84 @@
+{
+  "firstRound": {
+    "opening": true,
+    "openDuration": 0.65,
+    "shellSeconds": 9,
+    "shellRadius": 24,
+    "shrine": {
+      "theme": "malevolent_shrine",
+      "fog": [
+        1442823,
+        0.022
+      ],
+      "distance": 18,
+      "shards": 144
+    },
+    "damagePerSecond": 45,
+    "lockedArts": true,
+    "simpleDomain": "immune and stationary",
+    "repairCost": 80
+  },
+  "secondRound": {
+    "seconds": 22,
+    "slot": 600,
+    "playerDamage": [
+      280,
+      38,
+      46,
+      280
+    ],
+    "zeroCut": true,
+    "climaxClearsCombatEffects": true,
+    "shadowBreak": true,
+    "portraits": true,
+    "wheel": {
+      "visible": true,
+      "normalY": 1,
+      "localY": 2.2679430513178707,
+      "localZ": -0.22,
+      "x": 0.8799780283638567,
+      "y": 0.06599999964237213,
+      "z": 0.8799780283638565
+    }
+  },
+  "pressure": {
+    "blinkAfterimages": true,
+    "volley": 2,
+    "debugVolley": 3,
+    "rush": [
+      85,
+      110,
+      140
+    ],
+    "actualRushHpLoss": 335,
+    "ampShellRemoved": true,
+    "turnAxis": "Y",
+    "blackImpactFrames": 2,
+    "dashCancel": true,
+    "pause": true,
+    "counter": "ARMORED_BACKSTEP"
+  },
+  "failureBranch": {
+    "automaticOpener": 5.999999999999984,
+    "automaticTightAfter": 4,
+    "tightTimeout": 22,
+    "guardExhaustion": true,
+    "brainLimit": 3,
+    "fourthRetryDefeat": true,
+    "restart": true,
+    "debugAdvance": true,
+    "debugZero": true
+  },
+  "dist": {
+    "mount": "/releases/shinjuku/m2/",
+    "requestCount": 4,
+    "externalRequests": 0,
+    "domainScene": true
+  },
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "errors": [],
+  "externalRequests": []
+}

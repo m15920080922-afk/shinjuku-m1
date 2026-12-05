@@ -1,0 +1,126 @@
+#hud[data-finale-view="true"] :is(.fighter,.controls,#practice-hint,#black-flash),
+body:is([data-state="COMBAT"],[data-state="PAUSED"]) #hud[data-finale-view="true"] ~ .debug{visibility:hidden}
+#hud[data-finale-view="true"][data-finale-guard-break="true"] #guard-break[data-active="true"]{visibility:visible}
+#hud[data-finale-view="true"] #hud-bgm{visibility:hidden}
+#finale-status[data-ready="true"]{background:#100608;border:2px solid #fff;border-left:8px solid #ed304d;color:#fff;box-shadow:4px 4px #851c2b}
+#finale-status[data-ready="true"] .domain-meter span{background:#ff3754}
+body[data-playable=sukuna] #hud #finale-status{top:clamp(144px,19dvh,178px);width:min(76vw,495px)}
+body[data-playable=sukuna] #finale-status .domain-caption{white-space:normal}
+body[data-playable=sukuna] #finale-incantation{top:clamp(22px,13dvh,108px)}
+body[data-playable=sukuna] #hud[data-rift-verse="3"] #finale-incantation{top:clamp(105px,28dvh,252px)}
+body[data-playable=sukuna] #hud[data-finale-view=true] ~ #debug-badge{visibility:hidden}
+body[data-playable=sukuna] #finale-blast-title{top:12%;right:7%;color:#fff0f0;text-shadow:0 0 9px #9d1630}
+body[data-playable=sukuna] #hud[data-sukuna-flow=WORLD_SHOWDOWN] #finale-status{
+  border-color:#b5314b;border-left:6px solid #d81230;background:#180810
+}
+body[data-playable=sukuna] #finale-status .domain-meter span{background:#e33a56}
+body[data-playable=sukuna] #finale-status[data-ready=true]{animation:sukuna-rift-ready .92s ease-in-out infinite alternate}
+@keyframes sukuna-rift-ready{from{box-shadow:3px 3px #661325}to{box-shadow:0 0 0 2px #ffbfc9,4px 4px #8d1530}}
+body[data-playable=sukuna] #game:has(#hud[data-sukuna-flow=WORLD_EXECUTION][data-impact=true]) #arena{
+  filter:grayscale(1) contrast(2.85) brightness(1.12)
+}
+body[data-playable=sukuna] #game #hud[data-sukuna-flow=WORLD_EXECUTION] #narration{
+  left:50%;right:auto;bottom:clamp(18px,7dvh,58px);transform:translateX(-50%);
+  width:max-content;max-width:calc(100% - 36px);padding:7px 15px;
+  border-color:#ac697b;background:#100913e8;font-size:clamp(14px,1.5vw,23px);letter-spacing:.035em
+}
+body[data-playable=sukuna] #game #narration[data-sukuna-caption=aftermath]{animation:sukuna-last-line .55s ease-out both}
+@keyframes sukuna-last-line{from{opacity:0}to{opacity:1}}
+#sukuna-final-fade{position:absolute;inset:0;z-index:4;background:#050306;pointer-events:none}
+@media(prefers-reduced-motion:reduce){
+  body[data-playable=sukuna] #finale-status[data-ready=true],
+  body[data-playable=sukuna] #game #narration[data-sukuna-caption=aftermath]{animation:none}
+}
+#finale-status[data-boost="true"] .domain-meter span{background:#d8a8ff;box-shadow:0 0 5px #d8a8ffa0}
+#boss-meter[data-execute="true"] span{background:linear-gradient(90deg,#6d3c93,#c06fae 55%,#ae3e76);animation:boss-finale-pulse .78s ease-in-out infinite alternate}
+@keyframes boss-finale-pulse{from{opacity:.66}to{opacity:1}}
+body[data-state="PAUSED"] #boss-meter :is(span,.boss-finale-tri,.boss-trail),body[data-state="PAUSED"] #boss-meter::after{animation-play-state:paused;transition:none}
+@media(prefers-reduced-motion:reduce){#boss-meter span,#boss-meter::after,#boss-meter .boss-finale-tri{animation:none!important}.boss-phases i,.boss-trail,.boss-phase-badge{transition:none!important}}
+#chant-verses,#finale-whiteout{position:absolute;inset:0;pointer-events:none}
+#chant-verses b{position:absolute;writing-mode:vertical-rl;padding:8px 5px;border:2px solid #fbfaf5;background:#080a0c;color:#fff;box-shadow:4px 5px #030305;font:900 clamp(21px,4.35vh,52px)/1.12 var(--serif);letter-spacing:.08em;animation:verse-snap .17s steps(2,end) both}
+#chant-verses b:nth-child(1){top:26%;left:7%}
+#chant-verses b:nth-child(2){top:26%;right:7%}
+#chant-verses b:nth-child(3){top:49%;left:11.5%}
+#chant-verses b:nth-child(4){top:49%;right:11.5%}
+#narration[data-finale]{bottom:clamp(26px,5vh,52px);max-width:90vw;padding:9px 16px;border-color:#f2efe9;background:#0a0a0c;color:#f2efe9;font:900 clamp(13px,1.35vw,22px)/1.35 var(--serif);letter-spacing:0}
+#narration[data-finale="READY"]{border-width:3px;border-color:#ff2e4c;animation:finale-prompt-pulse .95s ease-in-out infinite alternate}
+#red-chip[data-finale-ready="true"]{z-index:1;background:#0a0a0c;border-color:#f2efe9;box-shadow:0 0 0 2px #ff2e4c;animation:finale-chip-pulse .95s ease-in-out infinite alternate}
+#red-chip[data-finale-ready="true"] output{color:#f2efe9}
+@keyframes finale-prompt-pulse{from{box-shadow:3px 3px #3c0a11}to{box-shadow:0 0 0 2px #ff2e4c,4px 4px #3c0a11}}
+@keyframes finale-chip-pulse{from{box-shadow:0 0 0 1px #ff2e4c}to{box-shadow:0 0 0 3px #ff2e4c}}
+body[data-state="PAUSED"] :is(#narration,#red-chip){animation-play-state:paused}
+@media(prefers-reduced-motion:reduce){#narration[data-finale="READY"],#red-chip[data-finale-ready="true"]{animation:none}}
+@keyframes verse-snap{0%{transform:translateY(-10px) scale(1.15);filter:invert(1)}100%{transform:none;filter:none}}
+.finale-ink{position:absolute;z-index:2;writing-mode:vertical-rl;white-space:nowrap;pointer-events:none;font:900 clamp(26px,6.4vh,78px)/1 var(--serif);paint-order:stroke fill;-webkit-text-stroke:clamp(4px,1vh,12px) #050306;filter:drop-shadow(5px 5px #050306);letter-spacing:.10em}
+#finale-incantation{position:absolute;top:clamp(16px,7.5vh,64px);left:50%;z-index:2;display:flex;align-items:baseline;justify-content:center;gap:clamp(12px,2.8vw,38px);max-width:92vw;transform:translateX(-50%);pointer-events:none;white-space:nowrap}
+#finale-incantation[hidden]{display:none}
+#finale-incantation b{display:inline-block;padding:4px clamp(8px,1.2vw,16px);font:900 clamp(22px,5.2vh,58px)/1.05 var(--serif);letter-spacing:.12em;color:#ff2d4f;paint-order:stroke fill;-webkit-text-stroke:clamp(3px,.75vh,9px) #050306;filter:drop-shadow(4px 5px #050306);animation:incant-pop .16s steps(2,end) both}
+#finale-incantation b:nth-child(3){font-size:clamp(26px,6.2vh,68px);color:#fff2f4;-webkit-text-stroke-color:#8f0820;filter:drop-shadow(0 0 14px rgba(255,36,70,.72)) drop-shadow(4px 5px #050306);animation:incant-pop .16s steps(2,end) both,ink-shake .11s steps(2,end) .16s 4}
+@keyframes incant-pop{0%{opacity:0;transform:translateX(-14px) scale(1.18);filter:invert(1)}100%{opacity:1;transform:none}}
+#finale-blast-title{top:15%;right:8%;font-size:clamp(52px,12.5vh,142px);color:#fff;animation:ink-shake .105s steps(2,end) 7}
+@keyframes ink-shake{0%{transform:translate(-1px,1px) skewX(-2deg)}50%{transform:translate(3px,-2px) skewX(2deg)}100%{transform:none}}
+#finale-whiteout{z-index:3;background:#fff}
+body[data-state="DEFEAT_TRANSITION"] #game::after{content:"";position:absolute;inset:0;z-index:4;background:#000;animation:defeat-fade .12s ease-out both}
+@keyframes defeat-fade{from{opacity:0}to{opacity:1}}
+
+#gameover{
+  position:absolute;inset:0;z-index:3;isolation:isolate;display:grid;align-content:center;
+  gap:clamp(7px,1.9dvh,18px);padding:clamp(12px,4dvh,36px) var(--edge);color:#fff
+}
+#gameover[data-win="true"]{
+  justify-items:center;text-align:center;
+  background:linear-gradient(to bottom,rgba(0,0,0,.16) 0%,rgba(0,0,0,.28) 45%,rgba(0,0,0,.62) 100%)
+}
+.result-panel{
+  display:block;max-width:min(100%,1180px);max-height:40vh;height:auto;width:auto;object-fit:contain;
+  border:2px solid #fff;box-shadow:0 9px 28px #0009;animation:result-panel-in .55s ease-out both
+}
+@keyframes result-panel-in{from{opacity:0;transform:scale(.985)}to{opacity:1;transform:none}}
+#result{
+  margin:0;font:900 clamp(25px,5.8dvh,66px)/1.12 var(--serif);paint-order:stroke fill;
+  -webkit-text-stroke:3px #08090b;text-shadow:0 3px 8px #000
+}
+#battle-summary{
+  display:flex;flex-wrap:wrap;gap:6px clamp(10px,2vw,28px);width:max-content;max-width:100%;
+  margin:0;padding:8px clamp(12px,2vw,22px);border:1px solid #f2efe9b8;border-radius:22px;background:rgba(8,12,18,.74)
+}
+#battle-summary div{display:flex;gap:.55em;align-items:baseline;white-space:nowrap}
+#battle-summary dt{color:#dedede;font:700 clamp(11px,1.3vw,15px) var(--serif)}
+#battle-summary dd{margin:0;font:700 clamp(12px,1.35vw,16px) var(--mono)}
+.result-actions{display:flex;flex-wrap:wrap;gap:clamp(6px,1.1vw,12px)}
+.result-actions button,#return-to-fight{
+  min-width:0;min-height:38px;padding:7px clamp(10px,1.5vw,20px);font-size:clamp(13px,1.45vw,19px);
+  letter-spacing:0;text-indent:0;white-space:nowrap
+}
+#continue-story{color:#fff;background:#0a0a0d;border-color:#f2efe9;box-shadow:4px 4px #050506}
+#continue-story:hover,#continue-story:focus-visible{color:#08090b;background:#f2efe9}
+
+#gameover[data-win="false"]{grid-template-columns:min(38vw,420px);justify-items:start;background:#000}
+#gameover[data-win="false"]::before{
+  content:"";position:absolute;inset:0;z-index:-1;
+  background:linear-gradient(to right,rgba(0,0,0,.58) 0%,rgba(0,0,0,.25) 42%,transparent 65%)
+}
+.result-backdrop{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;object-position:78% 35%}
+#defeat-cg{filter:brightness(.72)}
+body[data-playable=sukuna] #defeat-cg{object-position:center 42%}
+#gameover[data-win="false"] #result{font-size:clamp(42px,10.5dvh,100px)}
+#gameover[data-win="false"] #battle-summary{display:grid;grid-template-columns:repeat(2,max-content);border-radius:14px}
+#defeat-caption{margin:0;font:700 clamp(13px,2.6dvh,23px)/1.35 var(--serif);text-shadow:0 1px 5px #000,0 2px 9px #000}
+#chapter-ending{
+  --chapter-footer-height:clamp(48px,8dvh,56px);
+  position:absolute;inset:0;z-index:3;display:flex;flex-direction:column;background:#07080a;color:var(--paper)
+}
+.chapter-spread{display:flex;flex:1;min-height:0;gap:12px;padding:12px 16px 8px;background:#07080a}
+.chapter-spread img{display:block;min-width:0;height:100%;border:2px solid #e8e8e4;animation:chapter-panel-in .28s ease-out both}
+#chapter-sukuna-cg{
+  flex:none;width:clamp(34%,calc((100dvh - var(--chapter-footer-height) - 20px) * .844),44%);
+  aspect-ratio:760 / 900;object-fit:contain;background:#fff
+}
+#chapter-cg{flex:1;object-fit:cover;object-position:82% 32%;animation-delay:.12s}
+.chapter-footer{display:flex;flex:0 0 var(--chapter-footer-height);align-items:center;justify-content:space-between;padding:0 16px;background:#07080a}
+#chapter-title{margin:0;font:600 clamp(13px,1.2vw,16px)/1.2 var(--serif);letter-spacing:.08em}
+#return-to-fight{box-shadow:none}
+#return-to-fight:focus-visible{outline:1px solid #fff;outline-offset:2px}
+@keyframes chapter-panel-in{from{opacity:0}to{opacity:1}}
+@media(max-height:520px){#chant-verses b{font-size:clamp(14px,4.3vh,22px)}#chant-verses b:nth-child(n+3){top:53%}#finale-incantation{top:10px;gap:clamp(8px,2.2vw,18px)}#finale-incantation b{font-size:clamp(16px,5.2vh,28px)}#finale-incantation b:nth-child(3){font-size:clamp(19px,6vh,34px)}#narration[data-finale]{bottom:24px}}
+@media(prefers-reduced-motion:reduce){.result-panel,.chapter-spread img,body[data-state="DEFEAT_TRANSITION"] #game::after{animation:none}}

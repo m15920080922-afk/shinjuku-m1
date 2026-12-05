@@ -1,0 +1,474 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="theme-color" content="#07080b">
+    <meta name="description" content="人外魔境 · 新宿决战，实时 3D 动作 Boss 战。">
+    <link rel="icon" href="data:,">
+    <title>人外魔境 · 新宿决战</title>
+  </head>
+  <body data-state="TITLE">
+    <main id="game">
+      <div id="viewport-clip">
+      <canvas id="arena" aria-label="新宿废墟战斗场景"></canvas>
+      <section id="cover" data-view="manga" aria-labelledby="game-title">
+        <div class="cover-art" aria-hidden="true"></div>
+        <div class="cover-ink" aria-hidden="true"></div>
+        <div class="cover-reel-backdrop" aria-hidden="true"><div class="cover-reel-speed"></div></div>
+        <div class="cover-ready-tag" aria-hidden="true">人外魔境 · 新宿決戦</div>
+        <header class="cover-header">
+          <span class="cover-date">2018.12.24 <span>/</span> SHINJUKU</span>
+          <span class="cover-location" lang="ja">東京・新宿</span>
+        </header>
+        <div class="cover-body">
+          <div class="cover-content">
+            <p class="duel"><i></i> 五条悟 <span>対</span> 两面宿傩</p>
+            <h1 id="game-title" aria-label="人外魔境 · 新宿决战"><span>人外魔境</span><span>新宿决战</span></h1>
+            <div class="cover-actions">
+              <button id="start" class="square-button" type="button" disabled>加载中 10%...</button>
+              <button id="title-skills" class="square-button menu-secondary" type="button" aria-haspopup="dialog" disabled>技能说明</button>
+              <button id="title-controls" class="square-button menu-secondary" type="button" aria-haspopup="dialog" disabled>键位设置</button>
+              <button id="practice" class="square-button practice-button" type="button" hidden disabled>无 AI 测试</button>
+              <button id="start-auto-battle" class="square-button practice-button" type="button" hidden disabled>自动战斗</button>
+              <button id="start-sukuna" class="square-button sukuna-easter-button" type="button" hidden disabled>诅咒之王 · 宿傩篇</button>
+            </div>
+            <section id="boot-progress-wrap" class="boot-panel" aria-label="加载进度">
+              <progress id="boot-progress" class="sr-only" value="10" max="100"></progress>
+              <div class="boot-top">
+                <strong id="boot-status" role="status">正在加载核心角色与新宿战场…</strong>
+                <output id="boot-percent">10%</output>
+              </div>
+              <div class="boot-track" aria-hidden="true"><div id="boot-fill" class="boot-fill"></div></div>
+              <p class="boot-sub">核心角色就绪即可迎战 · 音乐与终局资源后台静默预载</p>
+            </section>
+            <div class="cover-settings">
+              <label class="render-quality">画质 <select data-render-quality disabled><option value="auto">自动</option><option value="fast">流畅</option><option value="original">原画</option></select></label>
+              <button id="cover-bgm" class="bgm-toggle" data-bgm-toggle type="button" aria-label="背景音乐" aria-pressed="true">BGM ON</button>
+            </div>
+            <div class="difficulty-picker">
+              <div id="difficulty-options" data-selected="normal" role="group" aria-label="难度">
+                <button type="button" aria-pressed="false" disabled>剧情体验</button>
+                <button type="button" aria-pressed="true" disabled>新宿决战</button>
+                <button type="button" aria-pressed="false" disabled>人外魔境</button>
+              </div>
+              <p id="difficulty-description" aria-live="polite">标准压迫感与平衡续航，原味还原新宿攻防节奏</p>
+            </div>
+            <p class="cover-quote">时间很快来到12月24日，今日的最强，看起来十分严肃。</p>
+          </div>
+          <aside id="cover-showcase" class="cover-showcase" aria-label="新宿决战漫画预览与战前情报">
+            <div class="manga-box" aria-hidden="true">
+              <div id="cover-manga-viewport" class="manga-viewport">
+                <div class="reel-slide active" data-slide="0"><!-- cover-manga-first --></div>
+                <div id="cover-manga-flash" class="reel-flash"></div>
+              </div>
+            </div>
+            <div class="tips-card">
+              <div class="tips-head">
+                <b>战前情报 · COMBAT TIP</b>
+                <button id="cover-view-toggle" class="tips-switch" type="button" aria-pressed="false" hidden>重温漫画 PV</button>
+              </div>
+              <p id="cover-tip-body" class="tips-body">领域博弈：宿傩结印时迅速按 <kbd>G</kbd> 抢占反应窗展开无量空处，完美对印可触发先手压制。</p>
+            </div>
+          </aside>
+        </div>
+        <footer class="cover-footer"><p id="standalone-tip">推荐点击页顶「独立试玩」或「全屏」游玩，画幅与按键响应更佳</p></footer>
+        <p class="gamepad-menu-hint">十字键选择 · <kbd data-key-label="confirm">X</kbd> 确认</p>
+      </section>
+
+      <section id="hud" aria-label="战斗状态" hidden>
+        <div class="fighter player">
+          <div class="fighter-caption"><h2>五条悟</h2><output id="player-hp"></output></div>
+          <div id="player-meter" class="health" role="progressbar" aria-label="五条悟生命值"><span></span></div>
+          <div class="fighter-status">
+            <div class="fighter-status-line"><span id="infinity">无下限：ACTIVE</span><span id="auto-guard" class="fighter-badge" aria-hidden="true">体术招架</span></div>
+            <span id="flow" hidden>心流 120% <output></output><i></i></span>
+          </div>
+        </div>
+        <div class="fighter boss">
+          <div class="fighter-caption"><div class="boss-name"><h2>两面宿傩</h2><span id="boss-phases" class="boss-phases" aria-label="宿傩阶段"><i></i><i></i></span></div><output id="boss-hp"></output></div>
+          <div class="boss-meter-row">
+            <span id="boss-phase-badge" class="boss-phase-badge" aria-hidden="true"><span>×2</span></span>
+            <div id="boss-meter" class="health" role="progressbar" aria-label="两面宿傩生命值"><div class="boss-meter-clip"><i class="boss-underbar" aria-hidden="true"></i><i id="boss-trail" class="boss-trail" aria-hidden="true"></i><span class="health-fill"></span><i class="boss-rct-sweep" aria-hidden="true"></i></div><i id="boss-floor-mark" class="boss-floor-mark" aria-hidden="true" hidden></i><i class="boss-finale-tri" aria-hidden="true"></i></div>
+          </div>
+          <div class="fighter-status">
+            <div id="adaptation" aria-label="魔虚罗适应度" hidden><b>魔虚罗</b><i></i><i></i><i></i><i></i><output>00%</output></div>
+            <div class="fighter-status-line"><span id="guard-break" class="fighter-badge" aria-hidden="true">破防</span><span id="amp" aria-hidden="true">领域展延</span></div>
+          </div>
+          <button id="hud-bgm" class="bgm-toggle" data-bgm-toggle type="button" aria-label="背景音乐" aria-pressed="true">BGM ON</button>
+        </div>
+        <div id="domain-status" class="domain-status" hidden>
+          <div class="domain-caption"><strong id="domain-label"></strong><output id="domain-clock"></output></div>
+          <div id="shell-meter" class="domain-meter" role="progressbar" aria-label="无量空处外壳耐久"><span></span></div>
+          <div id="shrine-meter-row" hidden>
+            <div class="domain-caption"><strong>宿傩领域维持</strong><output id="shrine-value"></output></div>
+            <div id="shrine-meter" class="domain-meter" role="progressbar" aria-label="宿傩领域维持"><span></span></div>
+          </div>
+        </div>
+        <aside class="controls" aria-label="操作与冷却">
+          <div class="movement"><kbd id="movement-keys">WASD</kbd> 移动 <kbd data-key-label="toggleLock">TAB</kbd> <span id="lock">锁定 ON</span></div>
+          <div class="abilities">
+            <div class="ability"><kbd data-key-label="melee">左键</kbd><span>体术</span><output id="combo">01–03</output></div>
+            <div class="ability" id="dash-chip"><kbd data-key-label="dash">SPACE</kbd><span>苍</span><output>2/2</output><i></i></div>
+            <div class="ability" id="blue-chip"><kbd data-key-label="blue">Q</kbd><span>滞空苍</span><output>就绪</output><i></i></div>
+            <div class="ability" id="red-chip"><kbd data-key-label="red">E</kbd><span>赫</span><output>就绪</output><i></i></div>
+            <div class="ability" id="purple-chip"><kbd id="purple-keys">Q+E</kbd><span>虚式·茈</span><output>就绪</output><i></i></div>
+          </div>
+          <div class="abilities domain-abilities">
+            <div class="ability" id="domain-chip"><kbd data-key-label="domain">G</kbd><span>领域展开</span><output></output></div>
+            <div class="ability" id="simple-chip"><kbd data-key-label="simpleDomain">F</kbd><span>简易领域</span><output></output><i></i></div>
+            <div class="ability" id="repair-chip"><kbd data-key-label="brainReset">R</kbd><span>烧脑重置</span><output></output></div>
+            <div class="ability" id="rct-chip"><kbd data-key-label="rct">C</kbd><span>反转术式</span><output>2/2</output><i></i></div>
+          </div>
+        </aside>
+        <div id="domain-react" hidden role="status"><span><span data-react-call>宿傩正在结印！</span> <span class="desktop-cue"><kbd data-key-label="domain" data-brackets>[G]</kbd> <span data-react-desktop>展开领域对抗</span></span><span class="touch-cue" data-react-touch>点「领域」对抗</span></span><output></output><i></i></div>
+        <div id="finale-status" class="domain-status" hidden><div class="domain-caption"><strong></strong><output></output></div><div class="domain-meter"><span></span></div></div>
+        <div id="chant-verses" aria-hidden="true" hidden><b hidden>九綱</b><b hidden>偏光</b><b hidden>烏と声明</b><b hidden>表裏の間</b></div>
+        <div id="finale-incantation" class="finale-incantation" aria-hidden="true" hidden><b hidden>位相</b><b hidden>波羅蜜</b><b hidden>光之柱</b></div>
+        <div id="finale-blast-title" class="finale-ink" hidden>虚式「茈」</div>
+        <div id="practice-hint" hidden>无 AI 测试 · [8] 直达终局</div>
+        <div id="domain-cutscene" aria-hidden="true" hidden>
+          <div class="domain-cutin-overlay" hidden>
+            <div class="cutin-frame cutin-gojo"><img alt="" hidden><b>領域展開</b><strong>無量空処</strong></div>
+            <div class="cutin-frame cutin-sukuna"><img alt="" hidden><b>領域展開</b><strong>伏魔御廚子</strong></div>
+          </div>
+          <div class="domain-zero" hidden><strong>0.01<span>秒</span></strong></div>
+          <div class="domain-break" hidden></div>
+          <div class="domain-seal" hidden>
+            <div class="seal-spread">
+              <figure class="seal-panel seal-gojo">
+                <canvas id="portrait-gojo"></canvas>
+                <span class="seal-stamp" id="seal-gojo-stamp">限界</span>
+                <figcaption>五条悟</figcaption>
+              </figure>
+              <figure class="seal-panel seal-sukuna">
+                <canvas id="portrait-sukuna"></canvas>
+                <span class="seal-stamp" id="seal-sukuna-stamp">0.01秒 · 脑伤</span>
+                <figcaption>两面宿傩</figcaption>
+              </figure>
+            </div>
+          </div>
+        </div>
+        <div id="black-flash" aria-hidden="true" hidden>黑閃</div>
+        <p id="narration" aria-live="polite" hidden></p>
+        <div id="freeze" hidden>定格中 <span>拖拽观察 · [5] 恢复</span></div>
+      </section>
+      <div id="touch-controls" aria-label="触控操作" hidden>
+        <button id="touch-pause" type="button">暂停</button>
+        <div id="touch-stick" role="group" aria-label="移动摇杆"><i aria-hidden="true"></i></div>
+        <div id="touch-skills" role="group" aria-label="战斗招式">
+          <div class="touch-secondary">
+            <button type="button" data-touch-action="rct" aria-label="反转术式">反转<output></output></button>
+            <button type="button" data-touch-action="purple" aria-label="远程虚式·茈">茈<output></output></button>
+            <button type="button" data-touch-action="domain">领域<output></output></button>
+            <button type="button" data-touch-action="simpleDomain">简易领域<output></output></button>
+            <button type="button" data-touch-action="brainReset">烧脑<output></output></button>
+          </div>
+          <div class="touch-primary">
+            <button type="button" data-touch-action="dash">苍<output></output></button>
+            <button type="button" data-touch-action="blue">滞空苍<output></output></button>
+            <button type="button" data-touch-action="red">赫<output></output></button>
+            <button type="button" data-touch-action="melee">体术</button>
+          </div>
+        </div>
+      </div>
+      <div id="rotate-guide" role="status" hidden><p id="rotate-message">请将手机横屏游玩</p></div>
+      <aside id="debug-panel" class="debug" aria-label="调试键" hidden>
+        <div class="debug-tools"><kbd>Shift+6</kbd> <span id="debug-invincible">双方无敌 OFF</span> <kbd>Shift+7</kbd> <span id="debug-no-cooldown">无 CD OFF</span> <kbd>Shift+8</kbd> <span id="debug-strike-label">宿傩体术</span> <button id="debug-auto-battle" type="button" aria-pressed="false">自动战斗 OFF</button></div>
+        <div class="debug-digits"><kbd>1</kbd> 展延 <kbd>2</kbd> 连解 <kbd>3</kbd> 转轮 <kbd>4</kbd> 黑闪 <kbd>5</kbd> 定格 <kbd>6</kbd> 领域/破壳 <kbd>7</kbd> 0.01秒 <kbd>8</kbd> 终局 <kbd>9</kbd> 空间斩 <kbd>0</kbd> 236话</div>
+        <div class="sukuna-debug-digits" hidden><kbd>1</kbd> 切换无下限 <kbd>3</kbd> 转轮 <kbd>4</kbd> 黑闪 <kbd>5</kbd> 定格 <kbd>6</kbd> 推进领域 <kbd>8</kbd> 蓝本／斩杀就绪</div>
+      </aside>
+      <div id="debug-badge" hidden>DEBUG [Shift+9]</div>
+      <p id="gamepad-status" role="status" hidden>手柄已连接</p>
+      <div id="finale-whiteout" aria-hidden="true" hidden></div>
+      <div id="sukuna-final-fade" aria-hidden="true" hidden></div>
+      <section id="gameover" hidden aria-labelledby="result">
+        <img id="victory-cg" class="result-panel" alt="漫画分镜，五条悟站在新宿废墟中" hidden>
+        <img id="defeat-cg" class="result-backdrop" alt="" hidden>
+        <h2 id="result"></h2>
+        <p id="defeat-caption" hidden>两面宿傩胜出</p>
+        <dl id="battle-summary" hidden>
+          <div><dt>难度</dt><dd id="clear-difficulty"></dd></div>
+          <div><dt>用时</dt><dd id="clear-time"></dd></div>
+          <div><dt>黑闪次数</dt><dd id="clear-black"></dd></div>
+          <div><dt>烧脑次数</dt><dd id="clear-repairs"></dd></div>
+        </dl>
+        <p id="sukuna-unlock-banner" role="status" hidden>人外魔境通关 · 已解锁宿傩篇</p>
+        <div class="result-actions">
+          <button id="restart" class="square-button" type="button">再战</button>
+          <button id="continue-story" class="square-button" type="button" hidden>第 236 话尾页</button>
+          <button id="result-title" class="square-button menu-secondary" type="button">返回主菜单</button>
+          <button id="play-sukuna-mode" class="square-button sukuna-easter-button" type="button" hidden>解锁彩蛋 · 以两面宿傩迎战五条悟</button>
+        </div>
+        <p class="gamepad-menu-hint">十字键选择 · <kbd data-key-label="confirm">X</kbd> 确认 · <kbd data-key-label="back">A</kbd> 返回</p>
+      </section>
+      <section id="chapter-ending" hidden aria-labelledby="chapter-title">
+        <div class="chapter-spread">
+          <img id="chapter-sukuna-cg" alt="宿傩说「值得佩服，五条悟。恐怕我一生都不会忘记你吧。」">
+          <img id="chapter-cg" alt="五条悟躺在废墟里">
+        </div>
+        <footer class="chapter-footer">
+          <h2 id="chapter-title">第 236 话</h2>
+          <button id="return-to-fight" class="square-button" type="button">回到 12 月 24 日</button>
+        </footer>
+      </section>
+      </div>
+      <dialog id="pause-menu" class="comic-dialog" aria-labelledby="pause-title">
+        <div class="dialog-content">
+          <h2 id="pause-title">战斗暂停 <small>/ PAUSED</small><span id="pause-difficulty"></span></h2>
+          <div class="pause-actions">
+            <button id="resume-fight" class="square-button" type="button">继续战斗</button>
+            <button id="pause-controls" class="square-button menu-secondary" type="button" aria-haspopup="dialog">键位设置</button>
+            <button id="reset-fight" class="square-button menu-secondary" type="button">重新开始</button>
+            <button id="pause-bgm" class="square-button menu-secondary" data-bgm-toggle type="button" aria-label="背景音乐" aria-pressed="true">BGM ON</button>
+            <button id="return-to-title" class="square-button menu-secondary" type="button">返回主界面</button>
+          </div>
+          <label class="render-quality">画质 <select data-render-quality><option value="auto">自动</option><option value="fast">流畅</option><option value="original">原画</option></select></label>
+          <p class="gamepad-menu-hint">十字键选择 · <kbd data-key-label="confirm">X</kbd> 确认 · <kbd data-key-label="back">A</kbd> 恢复</p>
+        </div>
+      </dialog>
+      <dialog id="key-guide" class="comic-dialog" aria-labelledby="key-guide-title">
+        <div class="dialog-content">
+          <h2 id="key-guide-title">键位设置</h2>
+          <p id="keybind-feedback" role="status">选择一个动作修改键位。</p>
+          <div class="key-groups">
+            <section>
+              <h3>基础移动与体术</h3>
+              <dl>
+                <dt id="bind-moveForward">向前移动</dt><dd><button type="button" data-bind-action="moveForward" aria-labelledby="bind-moveForward key-moveForward" id="key-moveForward">W</button></dd>
+                <dt id="bind-moveBackward">向后移动</dt><dd><button type="button" data-bind-action="moveBackward" aria-labelledby="bind-moveBackward key-moveBackward" id="key-moveBackward">S</button></dd>
+                <dt id="bind-moveLeft">向左移动</dt><dd><button type="button" data-bind-action="moveLeft" aria-labelledby="bind-moveLeft key-moveLeft" id="key-moveLeft">A</button></dd>
+                <dt id="bind-moveRight">向右移动</dt><dd><button type="button" data-bind-action="moveRight" aria-labelledby="bind-moveRight key-moveRight" id="key-moveRight">D</button></dd>
+                <dt id="bind-toggleLock">镜头锁定<small>开启或关闭镜头锁定</small></dt><dd><button type="button" data-bind-action="toggleLock" aria-labelledby="bind-toggleLock key-toggleLock" id="key-toggleLock">Tab</button></dd>
+                <dt id="bind-melee">体术<small>体术三连击。命中有概率触发黑闪与心流。</small></dt><dd><button type="button" data-bind-action="melee" aria-labelledby="bind-melee key-melee" id="key-melee">鼠标左键</button></dd>
+              </dl>
+            </section>
+            <section>
+              <h3>无下限术式</h3>
+              <dl>
+                <dt id="bind-dash">苍位移<small>取消攻击后摇，规避连招与空间斩。</small></dt><dd><button type="button" data-bind-action="dash" aria-labelledby="bind-dash key-dash" id="key-dash">Space</button></dd>
+                <dt id="bind-blue">滞空苍<small>部署滞空苍。终局部署高空苍并开始吟唱。</small></dt><dd><button type="button" data-bind-action="blue" aria-labelledby="bind-blue key-blue" id="key-blue">Q</button></dd>
+                <dt id="bind-red">赫<small>命中滞空苍引爆局部茈。终局吟唱完成后引爆无限制茈。</small></dt><dd><button type="button" data-bind-action="red" aria-labelledby="bind-red key-red" id="key-red">E</button></dd>
+              </dl>
+            </section>
+            <section>
+              <h3>领域博弈与反制</h3>
+              <dl>
+                <dt id="bind-domain">领域展开<small>宿傩结印时，在反应窗内按下可发动对轰。</small></dt><dd><button type="button" data-bind-action="domain" aria-labelledby="bind-domain key-domain" id="key-domain">G</button></dd>
+                <dt id="bind-simpleDomain">简易领域<small>长按可抵挡伏魔御厨子的必中斩击。</small></dt><dd><button type="button" data-bind-action="simpleDomain" aria-labelledby="bind-simpleDomain key-simpleDomain" id="key-simpleDomain">F（长按）</button></dd>
+                <dt id="bind-brainReset">烧脑修复<small>恢复术式与领域展开能力，上限 3 次。</small></dt><dd><button type="button" data-bind-action="brainReset" aria-labelledby="bind-brainReset key-brainReset" id="key-brainReset">R</button></dd>
+                <dt id="bind-rct">反转术式<small>点按快速回复生命（2 层充能）</small></dt><dd><button type="button" data-bind-action="rct" aria-labelledby="bind-rct key-rct" id="key-rct">C</button></dd>
+              </dl>
+            </section>
+            <section>
+              <h3>系统控制</h3>
+              <dl>
+                <dt>暂停 / 继续</dt><dd><kbd>Esc</kbd></dd>
+                <dt id="bind-toggleMute">背景音乐<small>开启或关闭背景音乐 <output id="music-status">开启</output></small></dt><dd><button type="button" data-bind-action="toggleMute" aria-labelledby="bind-toggleMute key-toggleMute" id="key-toggleMute">M</button></dd>
+              </dl>
+            </section>
+          </div>
+          <div class="key-guide-actions">
+            <button id="reset-key-guide" class="square-button menu-secondary" type="button">恢复默认键位</button>
+            <button id="close-key-guide" class="square-button menu-secondary" type="button">关闭 (Esc)</button>
+          </div>
+        </div>
+      </dialog>
+      <dialog id="skill-guide" class="comic-dialog" aria-labelledby="skill-guide-title">
+        <div class="dialog-content">
+          <h2 id="skill-guide-title">技能说明 <small>/ SKILLS</small></h2>
+          <p class="skill-basics">
+            <span><kbd data-movement-keys>WASD</kbd> 移动</span>
+            <span><kbd data-key-label="toggleLock">TAB</kbd> 锁敌</span>
+            <span><kbd data-key-label="pause">ESC</kbd> 暂停</span>
+            <span><kbd data-key-label="toggleMute">M</kbd> 音乐</span>
+          </p>
+          <div class="skill-columns">
+            <section>
+              <h3>体术与无下限</h3>
+              <ul class="skill-list">
+                <li><kbd data-key-label="melee">左键</kbd><strong>体术</strong><span>三连近战，概率黑闪与心流</span></li>
+                <li data-tone="blue"><kbd data-key-label="dash">SPACE</kbd><strong>苍位移</strong><span>瞬移闪避，取消后摇（2 层）</span></li>
+                <li data-tone="blue"><kbd data-key-label="blue">Q</kbd><strong>滞空苍</strong><span>引力牵引并持续挤压伤害</span></li>
+                <li data-tone="red"><kbd data-key-label="red">E</kbd><strong>赫</strong><span>斥力破防，击中苍引爆茈</span></li>
+                <li data-tone="purple"><kbd data-purple-keys>Q+E</kbd><strong>虚式·茈</strong><span>双键齐发远程高伤炮</span></li>
+              </ul>
+            </section>
+            <section>
+              <h3>领域与反制</h3>
+              <ul class="skill-list">
+                <li><kbd data-key-label="domain">G</kbd><strong>领域展开</strong><span>无量空处 / 反应窗对轰</span></li>
+                <li><kbd data-key-label="simpleDomain">F</kbd><strong>简易领域</strong><span>长按抵挡御厨子必中斩击</span></li>
+                <li data-tone="red"><kbd data-key-label="brainReset">R</kbd><strong>烧脑重置</strong><span>立即修复熔断（限 3 次）</span></li>
+                <li data-tone="blue"><kbd data-key-label="rct">C</kbd><strong>反转术式</strong><span>点按快速回血（2 层充能）</span></li>
+              </ul>
+              <p class="skill-finale"><b>终局</b><span><kbd data-key-label="blue">Q</kbd> 高空苍吟唱 → 蓄满 <kbd data-key-label="red">E</kbd> 引爆无限制「茈」</span></p>
+            </section>
+          </div>
+          <div class="key-guide-actions">
+            <button id="close-skill-guide" class="square-button menu-secondary" type="button">关闭 (Esc)</button>
+          </div>
+        </div>
+      </dialog>
+      <div id="cut" aria-hidden="true"></div>
+      <p id="fatal" hidden role="alert"></p>
+    </main>
+    <script>
+      (() => {
+        const cover = document.getElementById('cover');
+        const viewport = document.getElementById('cover-manga-viewport');
+        const flashEl = document.getElementById('cover-manga-flash');
+        const tipEl = document.getElementById('cover-tip-body');
+        const viewBtn = document.getElementById('cover-view-toggle');
+        const fillEl = document.getElementById('boot-fill');
+        const reduced = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+        const TIPS = [
+          '领域博弈：宿傩结印时迅速按 <kbd>G</kbd> 抢占反应窗展开无量空处，完美对印可触发先手压制。',
+          '伏魔御厨子：术式熔断期间长按 <kbd>F</kbd> 展开简易领域硬抗必中斩击，或按 <kbd>R</kbd> 烧脑重置提前恢复。',
+          '体术与黑闪：近身三连体术有概率触发黑闪进入 120% 心流状态，穿插 <kbd>SPACE</kbd> 苍位移可取消后摇。',
+          '终局「茈」：二阶段压过紫线后高空部署 <kbd>Q</kbd> 滞空苍开始吟唱，蓄满立刻按 <kbd>E</kbd> 赫引爆无限制茈！',
+        ];
+        let slides = [...viewport.querySelectorAll('.reel-slide')];
+        let idx = 0, tipIdx = 0, mountedExtra = 0, ticks = 0, bag = [], timer = null, bootPct = 10;
+        const openedAt = Date.now();
+        const firstDelay = reduced ? 2000 : 1400;
+        const stepDelay = reduced ? 2800 : 2200;
+        const shuffle = list => {
+          for (let i = list.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [list[i], list[j]] = [list[j], list[i]];
+          }
+          return list;
+        };
+        const nextRandom = () => {
+          if (!bag.length) bag = shuffle(slides.map((_, i) => i).filter(i => i !== idx));
+          return bag.pop();
+        };
+        const showSlide = next => {
+          if (next === idx || !slides[next]) return;
+          const prev = slides[idx];
+          prev.classList.remove('active');
+          prev.classList.add('leaving');
+          setTimeout(() => prev.classList.remove('leaving'), 420);
+          idx = next;
+          const curr = slides[idx];
+          curr.classList.remove('leaving');
+          const img = curr.querySelector('img');
+          if (img && !reduced) {
+            img.style.transition = 'none';
+            img.style.transform = 'scale(1)';
+            void img.offsetWidth;
+            img.style.transition = '';
+            img.style.transform = '';
+          }
+          curr.classList.add('active');
+          if (!reduced) {
+            flashEl.classList.remove('pop');
+            void flashEl.offsetWidth;
+            flashEl.classList.add('pop');
+          }
+        };
+        const scheduleNext = delay => {
+          clearTimeout(timer);
+          timer = setTimeout(tick, delay);
+        };
+        const tick = () => {
+          if (document.body.dataset.state === 'TITLE' && !document.hidden) {
+            ticks++;
+            if (cover.dataset.view === 'manga') {
+              if (slides.length > 1) showSlide(nextRandom());
+              tipIdx = (tipIdx + 1) % TIPS.length;
+              tipEl.innerHTML = TIPS[tipIdx];
+            } else if (ticks % 2 === 0) {
+              tipIdx = (tipIdx + 1) % TIPS.length;
+              tipEl.innerHTML = TIPS[tipIdx];
+            }
+          }
+          scheduleNext(stepDelay);
+        };
+        const mountExtraSlides = () => {
+          const urls = window.__SHINJUKU_ASSETS__?.coverManga;
+          if (!Array.isArray(urls) || urls.length <= mountedExtra) return;
+          const wasSingle = slides.length <= 1;
+          const addedIndices = [];
+          for (let i = mountedExtra; i < urls.length; i++) {
+            const slideIdx = i + 1;
+            const wrap = document.createElement('div');
+            wrap.className = 'reel-slide';
+            wrap.dataset.slide = String(slideIdx);
+            const img = document.createElement('img');
+            img.src = urls[i];
+            img.alt = '';
+            img.decoding = 'async';
+            wrap.append(img);
+            viewport.insertBefore(wrap, flashEl);
+            addedIndices.push(slideIdx);
+          }
+          mountedExtra = urls.length;
+          slides = [...viewport.querySelectorAll('.reel-slide')];
+          bag = shuffle([...bag, ...addedIndices].filter(i => i !== idx));
+          if (wasSingle && slides.length > 1 && cover.dataset.view === 'manga') {
+            scheduleNext(Math.max(120, firstDelay - (Date.now() - openedAt)));
+          }
+        };
+        window.__onCoverMangaReady = mountExtraSlides;
+        mountExtraSlides();
+        if (!timer) scheduleNext(firstDelay);
+        viewBtn.addEventListener('click', event => {
+          event.stopPropagation();
+          const toManga = cover.dataset.view !== 'manga';
+          cover.dataset.view = toManga ? 'manga' : '3d';
+          viewBtn.textContent = toManga ? '返回 3D 战场' : '重温漫画 PV';
+          viewBtn.setAttribute('aria-pressed', String(toManga));
+          if (toManga) scheduleNext(firstDelay);
+        });
+        const renderProgress = pct => {
+          const rounded = Math.round(pct);
+          document.getElementById('boot-progress').value = rounded;
+          if (fillEl) fillEl.style.width = pct.toFixed(1) + '%';
+          document.getElementById('boot-percent').textContent = rounded + '%';
+          document.getElementById('start').textContent = rounded === 100 ? '迎战' : '加载中 ' + rounded + '%...';
+        };
+        const trickle = setInterval(() => {
+          if (document.body.dataset.boot === 'ready' || document.body.dataset.boot === 'error' || bootPct >= 72) {
+            if (bootPct >= 76 || document.body.dataset.boot) clearInterval(trickle);
+            return;
+          }
+          if (bootPct >= 18) {
+            bootPct = Math.min(72, bootPct + Math.max(0.45, (72 - bootPct) * 0.055));
+            renderProgress(bootPct);
+          }
+        }, 260);
+        window.__setBootProgress = (percent, text) => {
+          if (document.body.dataset.boot === 'error') return;
+          const clamped = Math.max(bootPct, Math.max(0, Math.min(100, percent)));
+          bootPct = clamped;
+          renderProgress(clamped);
+          if (text) document.getElementById('boot-status').textContent = text;
+          if (clamped >= 76) clearInterval(trickle);
+          if (clamped === 100) {
+            cover.dataset.ready = 'true';
+            cover.dataset.view = '3d';
+            viewBtn.hidden = false;
+            viewBtn.textContent = '重温漫画 PV';
+            viewBtn.setAttribute('aria-pressed', 'false');
+          }
+        };
+        window.__failBoot = () => {
+          if (document.body.dataset.boot === 'ready') return;
+          document.body.dataset.boot = 'error';
+          document.getElementById('boot-status').textContent = '启动失败，请刷新页面或点击「独立试玩」重试。';
+          document.getElementById('start').textContent = '加载失败';
+        };
+        window.onerror = window.__failBoot;
+        window.addEventListener('error', event => {
+          if (event.target instanceof HTMLScriptElement && (event.target.dataset.bootCritical === 'true' || !event.target.async)) {
+            window.__failBoot();
+          }
+        }, true);
+      })();
+    </script>
+    <!-- game-data-packs -->
+    <script type="module" src="./src/main.js"></script>
+  </body>
+</html>

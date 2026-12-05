@@ -1,0 +1,59 @@
+{
+  "dev": {
+    "chant": {
+      "length": 6.896,
+      "decoded": 6.896,
+      "voice": true,
+      "bgm": 0.013000000268220901,
+      "cutoff": 250,
+      "meshes": 48
+    },
+    "airborne": 48,
+    "impact": [
+      0.9333333333333346,
+      0.9833333333333347,
+      1.0333333333333345
+    ],
+    "cues": [
+      [
+        "triggerSingularitySilence",
+        0.44999999999999996,
+        0.24
+      ],
+      [
+        "playUnlimitedPurpleBoom",
+        1.1500000000000008
+      ],
+      [
+        "jumpToClimax",
+        1.1500000000000008
+      ]
+    ],
+    "snapshots": {
+      "silence": 0,
+      "boom": {
+        "fov": 72,
+        "radius": 37.79511669392347,
+        "music": 0.25999999046325684,
+        "cutoff": 20000,
+        "musicAge": 0.5280000000000005
+      },
+      "whiteout": {
+        "opacity": 1,
+        "hp": 0,
+        "city": false,
+        "road": false,
+        "columns": 0,
+        "stumps": 3,
+        "fallen": -1.42
+      }
+    },
+    "restored": true
+  },
+  "dist": {
+    "bytes": 170577,
+    "sha256": "3c476acab004b2731b4d6c30ac79155c43c10da77d0dfcd0229e20516393db17",
+    "localRequests": 11,
+    "chapterReturn": true
+  }
+}

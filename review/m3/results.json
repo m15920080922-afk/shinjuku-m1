@@ -1,0 +1,79 @@
+{
+  "dual": [
+    {
+      "name": "sukuna",
+      "pan": -0.550000011920929,
+      "at": 0.927
+    },
+    {
+      "name": "gojo",
+      "pan": 0.550000011920929,
+      "at": 0.927
+    }
+  ],
+  "gojo": [
+    {
+      "name": "gojo",
+      "pan": 0,
+      "at": 4.654999999999999
+    }
+  ],
+  "sukuna": [
+    {
+      "name": "sukuna",
+      "pan": 0,
+      "at": 2.2070000000000003
+    }
+  ],
+  "reaction": {
+    "real": 1.5005,
+    "simulation": 0.23333333333333373,
+    "dualSeconds": 2.5133000000000467,
+    "mix": {
+      "lowpass": 513.204833984375,
+      "gain": 0.08007564395666122
+    },
+    "damageRate": 31.999999999998295,
+    "guardBeforeBurnout": true,
+    "counterDomain": true
+  },
+  "direct": {
+    "stunSeconds": 2.2,
+    "fallback": true,
+    "rejoined": true
+  },
+  "endgame": {
+    "worldSlashDamage": 340,
+    "bloodAt": 40.99999999999999,
+    "bloodBlocked": true
+  },
+  "dsp": {
+    "calls": [
+      "playRedCharge",
+      "playRedFire",
+      "playRedImpact",
+      "playBlueDash",
+      "startFloatingBlueLoop",
+      "stopFloatingBlueLoop",
+      "playRedCharge",
+      "playRedFire",
+      "playHollowPurple",
+      "stopFloatingBlueLoop"
+    ],
+    "channels": 2,
+    "duration": 2
+  },
+  "blackFlash": {
+    "normal": 0.015,
+    "flow": 0.075,
+    "cooldown": 1.2,
+    "debugBypass": true
+  },
+  "dist": {
+    "mount": "/releases/shinjuku/m3/",
+    "requests": 9,
+    "externalRequests": 0
+  },
+  "externalRequests": [],
+  "browserErrors": []
+}

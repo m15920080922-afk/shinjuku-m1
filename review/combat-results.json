@@ -1,0 +1,80 @@
+{
+  "intro": {
+    "orbit": true,
+    "cut": true,
+    "audioContext": "running"
+  },
+  "infinity": {
+    "hp": 1000,
+    "adaptation": 22
+  },
+  "pillar": {
+    "offset": 3.2927925411171564,
+    "fallenY": 0.8156617040000121,
+    "rubbles": 70
+  },
+  "dashDodge": {
+    "adaptation": 0,
+    "ghosts": 4
+  },
+  "wheel": {
+    "steps": 1,
+    "rotation": 45
+  },
+  "ampStrike": {
+    "darkWheel": true,
+    "damage": [
+      110,
+      140
+    ]
+  },
+  "ampAdaptation": {
+    "blockedWhilePaused": true,
+    "resumed": true
+  },
+  "blackFlash": {
+    "hp": 850,
+    "enemy": 1562,
+    "invertRenders": 2,
+    "timeRemaining": 7.95
+  },
+  "freeze": {
+    "actorsAndClockFrozen": true,
+    "drag": true,
+    "resumed": true
+  },
+  "purple": {
+    "damage": 280,
+    "blueConsumed": true,
+    "redConsumed": true
+  },
+  "standaloneRed": {
+    "damage": 95,
+    "adaptation": 16
+  },
+  "combo": {
+    "hitDamage": [
+      38,
+      46,
+      68
+    ],
+    "finalHp": 1448,
+    "buffered": true
+  },
+  "dashCancel": {
+    "afterMeleeHit": true
+  },
+  "replay": {
+    "lockToggle": true,
+    "gameover": true,
+    "resetHealthAndWheel": true
+  },
+  "browserErrors": [],
+  "externalRequests": [],
+  "dist": {
+    "mount": "/releases/shinjuku/m1/",
+    "requestCount": 4,
+    "browserErrors": [],
+    "allRequestsUnderMount": true
+  }
+}
