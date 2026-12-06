@@ -3,7 +3,7 @@ const http = require('node:http');
 const fs = require('node:fs/promises');
 const path = require('node:path');
 const { chromium } = require(process.env.QA_PLAYWRIGHT || 'playwright');
-const { peakSec, durationSec } = require('../../raw_assets/sfx/encoded/purple-timing.json');
+const { peakSec, durationSec } = require('../../src/audio/purple-timing.json');
 const phaseBars = require('./phase-bars.cjs');
 
 const dist = path.resolve(process.env.QA_DIST || path.resolve(__dirname, '../../dist'));
@@ -110,6 +110,37 @@ async function checkGamepad(browser, url, mode, width, height) {
     const tap = selector => frame.locator(selector)[mobile ? 'tap' : 'click']();
     assert.equal(await frame.locator('[data-bind-action]').count(), 14);
     if (mode === 'desktop') {
+      const settings = await frame.evaluate(() => {
+        const selected = () => document.querySelector('[data-key-device][aria-pressed=true]').dataset.keyDevice;
+        const connection = connected => {
+          mockPad.connected = connected;
+          dispatchEvent(Object.assign(new Event(connected ? 'gamepadconnected' : 'gamepaddisconnected'), { gamepad: mockPad }));
+        };
+        game.keybindPanel.open();
+        const initial = selected();
+        connection(true);
+        const detected = selected();
+        const activatedByInput = game.gamepad.active;
+        document.getElementById('pad-key-blue').focus();
+        tapPad(2);
+        tapPad(7, .65);
+        const swaps = ['blue', 'red'].map(action => document.getElementById(`pad-key-${action}`).textContent);
+        const keyboardBlue = game.keybinds.getCode('blue');
+        document.querySelector('[data-key-device=keyboard]').click();
+        connection(false);
+        connection(true);
+        const manuallyKept = selected();
+        game.keybindPanel.close();
+        game.keybindPanel.open();
+        const reopened = selected();
+        document.getElementById('reset-key-guide').click();
+        const reset = document.getElementById('pad-key-blue').textContent;
+        game.keybindPanel.close();
+        connection(false);
+        return { initial, detected, activatedByInput, swaps, keyboardBlue, manuallyKept, reopened, reset };
+      });
+      assert.deepEqual(settings, { initial: 'keyboard', detected: 'gamepad', activatedByInput: false, swaps: ['RT', 'RB'],
+        keyboardBlue: 'KeyQ', manuallyKept: 'keyboard', reopened: 'gamepad', reset: 'RB' });
       const menu = await frame.evaluate(() => {
         mockPad.connected = true;
         window.dispatchEvent(Object.assign(new Event('gamepadconnected'), { gamepad: mockPad }));
@@ -144,6 +175,28 @@ async function checkGamepad(browser, url, mode, width, height) {
       ].map(selector => document.querySelector(selector).textContent)), [
         'LS', 'RS', 'X', 'A', 'RB', 'RT', 'Y', 'B', 'LB', 'LT', '十字键↑', '[B]', 'Y / RB+RT',
       ]);
+      const remap = await frame.evaluate(() => {
+        const { gamepadBindings, hud } = game;
+        const actions = [];
+        const perform = game.performAction;
+        gamepadBindings.bind('blue', 7);
+        gamepadBindings.bind('simpleDomain', 10);
+        hud.updateKeyLabels();
+        game.performAction = (action, _stamp, comboWindow) => actions.push([action, comboWindow]);
+        try {
+          tapPad(7, .65);
+          tapPad(5);
+          padButton(10, 1); pollPad();
+          const held = game.isHeld('simpleDomain');
+          padButton(10, 0); pollPad();
+          return [actions, held, game.isHeld('simpleDomain'), document.querySelector('#skill-guide [data-purple-keys]').textContent];
+        } finally {
+          game.performAction = perform;
+          gamepadBindings.reset();
+          hud.updateKeyLabels();
+        }
+      });
+      assert.deepEqual(remap, [[['blue', 120], ['red', 120]], true, false, 'Y / RT+RB']);
     }
     if (mobile) {
       await fit(frame, ['#touch-stick', '#touch-pause', ...await frame.locator('[data-touch-action]').evaluateAll(nodes =>
@@ -317,6 +370,20 @@ async function checkGamepad(browser, url, mode, width, height) {
     assert.deepEqual(errors, []);
     const buildFiles = (await fs.readdir(dist, { recursive: true, withFileTypes: true })).filter(file => file.isFile());
     assert.equal(requests.size, 1 + buildFiles.length);
+    if (mode === 'desktop' && width === 1440) {
+      // The opaque sandbox has session-only bindings. A normal origin must survive a reload.
+      await page.goto(new URL(mount + 'index.html', url).href);
+      await page.evaluate(async () => {
+        const instance = await window.__sandboxGame;
+        instance.keybinds.bind('blue', 'KeyJ');
+        instance.gamepadBindings.bind('blue', 7);
+      });
+      await page.reload();
+      assert.deepEqual(await page.evaluate(async () => {
+        const instance = await window.__sandboxGame;
+        return [instance.keybinds.getCode('blue'), instance.gamepadBindings.getLabel('blue'), instance.gamepadBindings.getLabel('red')];
+      }), ['KeyJ', 'RT', 'RB']);
+    }
     console.log(JSON.stringify({ mode, width, height, status, errors }));
   } finally {
     await page.close();

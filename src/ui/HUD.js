@@ -3,17 +3,16 @@ import { ACTIONS } from '../combat/GojoController.js';
 import { SUKUNA_ACTIONS, SUKUNA_AMPLIFICATION, SUKUNA_DASH_RECHARGE } from '../combat/SukunaController.js';
 import { embeddedAssets } from '../assets/EmbeddedAssets.js';
 import { touchLabels } from '../input/TouchControls.js';
-import { GAMEPAD_LABELS } from '../input/GamepadManager.js';
 
 const get = id => document.getElementById(id);
 const text = (element, value) => { if (element.textContent !== value) element.textContent = value; };
 
 export class HUD {
-  constructor(keybinds) {
+  constructor(keybinds, gamepadBindings) {
     this.keybinds = keybinds;
     this.usingGamepad = false;
     const staticLabels = { pause: 'ESC', confirm: 'ENTER', back: 'Esc' };
-    this.label = action => (this.usingGamepad ? GAMEPAD_LABELS[action] : staticLabels[action]) ?? keybinds.getLabel(action);
+    this.label = action => (this.usingGamepad ? gamepadBindings.getLabel(action) : staticLabels[action]) ?? keybinds.getLabel(action);
     this.cover = get('cover');
     this.gameover = get('gameover');
     this.sukunaEntry = get('start-sukuna');
@@ -154,10 +153,10 @@ export class HUD {
       text(element, element.hasAttribute('data-brackets') ? `[${label}]` : label);
       element.dataset.long = label.length >= 5;
     }
-    const keyboardCombo = `${this.label('blue')}+${this.label('red')}`;
-    const combination = this.usingGamepad ? GAMEPAD_LABELS.purple : keyboardCombo;
+    const combo = `${this.label('blue')}+${this.label('red')}`;
+    const combination = this.usingGamepad ? this.label('purple') : combo;
     for (const purple of this.purpleKeys) {
-      const label = this.usingGamepad && purple.hasAttribute('data-purple-keys') ? 'Y / RB+RT' : combination;
+      const label = this.usingGamepad && purple.hasAttribute('data-purple-keys') ? `${combination} / ${combo}` : combination;
       text(purple, label);
       purple.dataset.long = label.length >= 5;
     }

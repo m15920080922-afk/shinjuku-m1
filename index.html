@@ -230,8 +230,12 @@
       <dialog id="key-guide" class="comic-dialog" aria-labelledby="key-guide-title">
         <div class="dialog-content">
           <h2 id="key-guide-title">键位设置</h2>
+          <div id="keybind-devices" role="group" aria-label="输入设备">
+            <button type="button" data-key-device="keyboard" aria-pressed="true">键盘与鼠标</button>
+            <button type="button" data-key-device="gamepad" aria-pressed="false">手柄</button>
+          </div>
           <p id="keybind-feedback" role="status">选择一个动作修改键位。</p>
-          <div class="key-groups">
+          <div class="key-groups" data-key-device-page="keyboard">
             <section>
               <h3>基础移动与体术</h3>
               <dl>
@@ -267,6 +271,31 @@
                 <dt id="bind-toggleMute">背景音乐<small>开启或关闭背景音乐 <output id="music-status">开启</output></small></dt><dd><button type="button" data-bind-action="toggleMute" aria-labelledby="bind-toggleMute key-toggleMute" id="key-toggleMute">M</button></dd>
               </dl>
             </section>
+          </div>
+          <div class="key-groups" data-key-device-page="gamepad" hidden>
+            <section>
+              <h3>战斗动作</h3>
+              <dl>
+                <dt id="pad-bind-melee">体术</dt><dd><button type="button" data-pad-action="melee" aria-labelledby="pad-bind-melee pad-key-melee" id="pad-key-melee">X</button></dd>
+                <dt id="pad-bind-dash">苍位移</dt><dd><button type="button" data-pad-action="dash" aria-labelledby="pad-bind-dash pad-key-dash" id="pad-key-dash">A</button></dd>
+                <dt id="pad-bind-blue">滞空苍</dt><dd><button type="button" data-pad-action="blue" aria-labelledby="pad-bind-blue pad-key-blue" id="pad-key-blue">RB</button></dd>
+                <dt id="pad-bind-red">赫</dt><dd><button type="button" data-pad-action="red" aria-labelledby="pad-bind-red pad-key-red" id="pad-key-red">RT</button></dd>
+                <dt id="pad-bind-purple">远程茈</dt><dd><button type="button" data-pad-action="purple" aria-labelledby="pad-bind-purple pad-key-purple" id="pad-key-purple">Y</button></dd>
+                <dt id="pad-bind-toggleLock">镜头锁定</dt><dd><button type="button" data-pad-action="toggleLock" aria-labelledby="pad-bind-toggleLock pad-key-toggleLock" id="pad-key-toggleLock">RS</button></dd>
+              </dl>
+            </section>
+            <section>
+              <h3>领域与系统</h3>
+              <dl>
+                <dt id="pad-bind-domain">领域展开</dt><dd><button type="button" data-pad-action="domain" aria-labelledby="pad-bind-domain pad-key-domain" id="pad-key-domain">B</button></dd>
+                <dt id="pad-bind-simpleDomain">简易领域（长按）</dt><dd><button type="button" data-pad-action="simpleDomain" aria-labelledby="pad-bind-simpleDomain pad-key-simpleDomain" id="pad-key-simpleDomain">LB</button></dd>
+                <dt id="pad-bind-brainReset">烧脑修复</dt><dd><button type="button" data-pad-action="brainReset" aria-labelledby="pad-bind-brainReset pad-key-brainReset" id="pad-key-brainReset">LT</button></dd>
+                <dt id="pad-bind-rct">反转术式</dt><dd><button type="button" data-pad-action="rct" aria-labelledby="pad-bind-rct pad-key-rct" id="pad-key-rct">十字键↑</button></dd>
+                <dt id="pad-bind-toggleMute">背景音乐</dt><dd><button type="button" data-pad-action="toggleMute" aria-labelledby="pad-bind-toggleMute pad-key-toggleMute" id="pad-key-toggleMute">View</button></dd>
+                <dt id="pad-bind-pause">暂停／继续</dt><dd><button type="button" data-pad-action="pause" aria-labelledby="pad-bind-pause pad-key-pause" id="pad-key-pause">Menu</button></dd>
+              </dl>
+            </section>
+            <p class="gamepad-bind-note">左摇杆移动 · 右摇杆转镜头 · 菜单：十字键选择、X 确认、A 返回</p>
           </div>
           <div class="key-guide-actions">
             <button id="reset-key-guide" class="square-button menu-secondary" type="button">恢复默认键位</button>

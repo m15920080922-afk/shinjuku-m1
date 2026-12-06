@@ -26,6 +26,7 @@ import { KeybindManager } from './input/KeybindManager.js';
 import { KeybindPanel } from './ui/KeybindPanel.js';
 import { TouchControls, usesTouchControls } from './input/TouchControls.js';
 import { GamepadManager } from './input/GamepadManager.js';
+import { GamepadBindings } from './input/GamepadBindings.js';
 
 const bufferedActions = { melee: 'attack', dash: 'dash', blue: 'blue', red: 'red' };
 
@@ -48,7 +49,8 @@ class Shinjuku {
     this.audio = new AudioManager();
     this.effects = new VFXManager(world);
     this.keybinds = new KeybindManager();
-    this.hud = new HUD(this.keybinds);
+    this.gamepadBindings = new GamepadBindings();
+    this.hud = new HUD(this.keybinds, this.gamepadBindings);
     this.difficulty = DIFFICULTY_PRESETS.normal;
     this.debugEnabled = false;
     this.debugNoCooldown = false;
@@ -77,7 +79,7 @@ class Shinjuku {
     this.pauseMenu = document.getElementById('pause-menu');
     this.keyGuide = document.getElementById('key-guide');
     this.skillGuide = document.getElementById('skill-guide');
-    this.keybindPanel = new KeybindPanel(this.keyGuide, this.keybinds, () => {
+    this.keybindPanel = new KeybindPanel(this.keyGuide, this.keybinds, this.gamepadBindings, () => {
       this.keys.clear();
       this.player.pendingCombo = null;
       this.hud.updateKeyLabels();

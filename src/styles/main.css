@@ -283,7 +283,11 @@ body[data-state="TITLE"] #key-guide::backdrop{background:#0005}
 #key-guide .key-groups dt { font-weight: 700; }
 #key-guide .key-groups dt small { display: block; font-size: .9em; font-weight: 400; }
 #key-guide .key-groups dd { text-align: right; }
-[data-bind-action] {
+[data-key-device-page][hidden] { display: none; }
+#keybind-devices { display: flex; gap: 7px; margin: 0 0 9px; }
+body[data-touch="true"] #keybind-devices { display: none; }
+.gamepad-bind-note { grid-column: 1 / -1; margin: 0; font: 600 12px/1.4 var(--serif); }
+:is([data-bind-action], [data-pad-action], [data-key-device]) {
   min-width: 5.5em;
   padding: 4px 6px;
   border: 2px solid #f2efe9;
@@ -293,8 +297,8 @@ body[data-state="TITLE"] #key-guide::backdrop{background:#0005}
   font: 700 12px/1.3 var(--mono);
   white-space: nowrap;
 }
-[data-bind-action]:is(:hover, :focus-visible, [aria-pressed=true]) { background: #f2efe9; color: #0a0a0c; }
-[data-bind-action][aria-pressed=true] { border-color: #ff2e4c; }
+:is([data-bind-action], [data-pad-action], [data-key-device]):is(:hover, :focus-visible, [aria-pressed=true]) { background: #f2efe9; color: #0a0a0c; }
+:is([data-bind-action], [data-pad-action])[aria-pressed=true] { border-color: #ff2e4c; }
 .key-guide-actions { display: flex; flex-wrap: wrap; gap: 10px; }
 #key-guide .key-guide-actions button { min-width: 0; padding: 8px 15px; }
 .abilities { flex-wrap: wrap; max-width: calc(100vw - 2 * var(--edge)); }

@@ -1,15 +1,9 @@
+import { MENU_BUTTONS } from './GamepadBindings.js';
+
 const DEAD_ZONE = .18;
 const COMBO_WINDOW = 120;
 const mobileViewport = matchMedia('(max-width: 767px), (max-width: 900px) and (max-height: 480px)');
 
-// Face button indices follow the project's specified mapping.
-const BUTTON = { a: 2, b: 0, x: 1, y: 3, lb: 4, rb: 5, lt: 6, rt: 7, view: 8, menu: 9, rs: 11, up: 12, down: 13, left: 14, right: 15 };
-const FACE = ['A', 'B', 'X', 'Y'];
-export const GAMEPAD_LABELS = {
-  melee: FACE[BUTTON.a], dash: FACE[BUTTON.b], domain: FACE[BUTTON.x], purple: FACE[BUTTON.y],
-  confirm: FACE[BUTTON.a], back: FACE[BUTTON.b], toggleLock: 'RS', blue: 'RB', red: 'RT',
-  simpleDomain: 'LB', brainReset: 'LT', rct: '十字键↑', toggleMute: 'View', pause: 'Menu',
-};
 const PRESETS = {
   heal:     { strongMagnitude: .25, weakMagnitude: .15, duration: 120, priority: 1 },
   parry:    { strongMagnitude: .15, weakMagnitude: .65, duration: 55,  priority: 1 },
@@ -66,6 +60,7 @@ export class GamepadManager {
     this.clearInput();
     this.leftStickActive = this.rightStickActive = false;
     this.badge.hidden = true;
+    this.game.keybindPanel.detectGamepad(false);
     this.game.hud.useGamepad(false);
   }
 
@@ -87,16 +82,17 @@ export class GamepadManager {
     }
     if (this.pad && (!pad || this.pad.index !== pad.index)) this.disconnect();
     if (!pad) return;
+    if (!this.pad) this.game.keybindPanel.detectGamepad(true);
     this.pad = pad;
     this.badge.hidden = false;
 
     const previous = this.buttons;
-    const pressed = name => {
-      const button = pad.buttons[BUTTON[name]];
-      if (name === 'lt' || name === 'rt') return button?.value > (name === 'lt' ? .55 : .45);
+    const pressed = index => {
+      const button = pad.buttons[index];
+      if (index === 6 || index === 7) return button?.value > (index === 6 ? .55 : .45);
       return button?.pressed;
     };
-    this.buttons = new Set(Object.keys(BUTTON).filter(pressed));
+    this.buttons = new Set(Array.from({ length: 16 }, (_, i) => i).filter(pressed));
     const edge = name => this.buttons.has(name) && !previous.has(name);
     const [leftX, leftY] = stick(pad.axes[0], pad.axes[1]);
     const [rightX, rightY] = stick(pad.axes[2], pad.axes[3]);
@@ -113,10 +109,14 @@ export class GamepadManager {
 
     const game = this.game;
     if (newInput) game.hud.useGamepad(true);
-    if (edge('view')) game.toggleBgm();
     this.clearInput();
+    if (game.keybindPanel.captureGamepad([...this.buttons].find(edge))) return;
+    const actionEdge = action => edge(game.gamepadBindings.getCode(action));
+    const inMenu = game.keyGuide.open || game.skillGuide.open || game.state !== 'COMBAT';
+    const isMenuButton = action => Object.values(MENU_BUTTONS).includes(game.gamepadBindings.getCode(action));
+    if (actionEdge('toggleMute') && !(inMenu && isMenuButton('toggleMute'))) game.toggleBgm();
     if (game.transitioning) return;
-    if (edge('menu')) {
+    if (!game.keyGuide.open && !game.skillGuide.open && actionEdge('pause') && !(inMenu && isMenuButton('pause'))) {
       if (game.state === 'COMBAT') game.openPause();
       else if (game.state === 'PAUSED') void game.resume();
       return;
@@ -126,17 +126,17 @@ export class GamepadManager {
 
     this.moveX = leftX;
     this.moveY = -leftY;
-    this.guardHeld = this.buttons.has('lb');
-    if (edge('rs')) game.performAction('toggleLock');
+    this.guardHeld = this.buttons.has(game.gamepadBindings.getCode('simpleDomain'));
+    if (actionEdge('toggleLock')) game.performAction('toggleLock');
     if (!game.camera.locked && !game.domain.reacting && !game.domain.cinematic && (rightX || rightY))
       game.camera.aimWithStick(rightX, rightY, dt);
-    for (const [button, action] of [['a', 'melee'], ['b', 'dash'], ['x', 'domain'], ['lt', 'brainReset'], ['up', 'rct']]) {
-      if (edge(button)) game.performAction(action, now);
+    for (const action of ['melee', 'dash', 'domain', 'brainReset', 'rct']) {
+      if (actionEdge(action)) game.performAction(action, now);
     }
-    if (edge('y')) game.performAction('purple', now);
+    if (actionEdge('purple')) game.performAction('purple', now);
     else {
-      if (edge('rb')) game.performAction('blue', now, COMBO_WINDOW);
-      if (edge('rt')) game.performAction('red', now, COMBO_WINDOW);
+      if (actionEdge('blue')) game.performAction('blue', now, COMBO_WINDOW);
+      if (actionEdge('red')) game.performAction('red', now, COMBO_WINDOW);
     }
   }
 
@@ -146,7 +146,7 @@ export class GamepadManager {
       : game.state === 'PAUSED' ? game.pauseMenu : game.state === 'TITLE' ? game.hud.cover
       : game.state === 'GAMEOVER' ? game.hud.gameover : game.state === 'CHAPTER' ? game.hud.chapter : null;
     if (!menu) return false;
-    if (edge('b')) {
+    if (edge(MENU_BUTTONS.back)) {
       if (menu === game.keyGuide) game.keybindPanel.close();
       else if (menu === game.skillGuide) document.getElementById('close-skill-guide').click();
       else if (menu === game.pauseMenu) void game.resume();
@@ -154,16 +154,16 @@ export class GamepadManager {
       else if (menu === game.hud.chapter || menu === game.hud.gameover) game.returnToTitle();
       return true;
     }
-    const previous = edge('up') || edge('left');
-    const next = edge('down') || edge('right');
-    if (!previous && !next && !edge('a')) return true;
+    const previous = edge(MENU_BUTTONS.up) || edge(MENU_BUTTONS.left);
+    const next = edge(MENU_BUTTONS.down) || edge(MENU_BUTTONS.right);
+    if (!previous && !next && !edge(MENU_BUTTONS.confirm)) return true;
     const options = [...menu.querySelectorAll('button:not(:disabled)')].filter(button => button.getClientRects().length);
     if (!options.length) return true;
     const current = options.indexOf(document.activeElement);
     const index = current < 0 ? 0 : (current + Number(next) - Number(previous) + options.length) % options.length;
     const option = options[index];
-    option.focus({ preventScroll: true });
-    if (edge('a')) option.click();
+    option.focus({ preventScroll: menu !== game.keyGuide });
+    if (edge(MENU_BUTTONS.confirm)) option.click();
     return true;
   }
 
